@@ -1,6 +1,4 @@
-# NCI dose tool manuals
-
-## NCICT
+# NCICT User Manual
 
 ### Introduction
 National Cancer Institute dosimetry system for Computed Tomography (NCICT) is computer software to estimate organ and effective doses for CT patients.  The program is based on a comprehensive library of computational human phantoms combined with Monte Carlo radiation simulation of reference CT scanners.  As described in the following sections, dose calculation is conducted in four simple steps: input patient characteristics, input scanner parameters, input scan range, and output of organ and effective doses.
