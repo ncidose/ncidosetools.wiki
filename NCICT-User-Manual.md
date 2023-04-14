@@ -13,22 +13,22 @@ Another scenario is when the height and weight of the patient are available. You
 
 <img width="276" alt="image" src="https://user-images.githubusercontent.com/22055904/231935316-6a20afdb-0ac0-4b6a-b2ee-9607368eed13.png">
 
-You can select "Fetus" tab to calculate fetal organ doses or "Mother" tab to calculate the organ doses for pregnant women. Eight gestational ages are available for both fetus and pregnant women.
+You can select ***Fetus*** tab to calculate fetal organ doses or ***Mother*** tab to calculate the organ doses for pregnant women. Eight gestational ages are available for both fetus and pregnant women.
 
 <img width="277" alt="image" src="https://user-images.githubusercontent.com/22055904/231935412-01429f86-601c-4557-a668-a25ba65692c7.png">
 <img width="272" alt="image" src="https://user-images.githubusercontent.com/22055904/231935843-4466fb65-17d8-4274-8777-1cc31a716478.png">
 
 #### Scanner parameters
 
-The next step is to input the technical parameters of your CT scanner. There can be two different scenarios. First, you may have CTDIvol available from your CT scanner, which is usually included in the dose (or protocol) page after the scan is completed. You will also need CTDI phantom type (16 cm head phantom or 32 cm body phantom) and tube potential (kVp) on which your CTDIvol is based. Please select the head or body filter, input CTDIvol, and then skip to the next step, “Scan range.” When a custom CTDIvol is entered, "Custom CTDIvol (mGy)" in blue color will be displayed.
+The next step is to input the technical parameters of your CT scanner. There can be two different scenarios. First, you may have CTDI<sub>vol</sub> available from your CT scanner, which is usually included in the dose (or protocol) page after the scan is completed. You will also need CTDI phantom type (16 cm head phantom or 32 cm body phantom) and tube potential (kVp) on which your CTDI<sub>vol</sub> is based. Please select the head or body filter, input CTDI<sub>vol</sub>, and then skip to the next step, “Scan range.” When a custom CTDI<sub>vol</sub> is entered, "Custom CTDI<sub>vol</sub> (mGy)" in blue color will be displayed.
 
 <img width="280" alt="image" src="https://user-images.githubusercontent.com/22055904/231936362-233abaab-d3ee-41d7-9e09-fa9342ffb2ae.png">
 
-When CTDIvol is not available, which is mostly the case in dose reconstruction for old CT scanners, CTDIvol needs to be reconstructed using available parameters. First, please select the manufacturer and model of the CT scanner in question from the dropdown menu. Next, please select the type of CTDI phantom between head and body. Then please input tube potential (kVp), current-time product (mAs), pitch, and total collimation (mm). Then NCICT will show normalized CTDIw (mGy/mAs) from a built-in nCTDIw library and CTDIvol will be derived using other parameters and displayed.
+When CTDI<sub>vol</sub> is not available, which is mostly the case in dose reconstruction for old CT scanners, CTDI<sub>vol</sub> needs to be reconstructed using available parameters. First, please select the manufacturer and model of the CT scanner in question from the dropdown menu. Next, please select the type of CTDI phantom between head and body. Then please input tube potential (kVp), current-time product (mAs), pitch, and total collimation (mm). Then NCICT will show normalized CTDIw (mGy/mAs) from a built-in nCTDIw library and CTDI<sub>vol</sub> will be derived using other parameters and displayed.
 
 <img width="276" alt="image" src="https://user-images.githubusercontent.com/22055904/231936637-383d9c83-d599-4c38-93d5-446f96136165.png">
 
-Tube current modulation strength can be selected among 0.0, 0.25, 0.5, 0.75, and 1.0, which will create a generic modulation curve based on a previously published algorithm. Please note that the algorithm is a generic model not specific to a certain scanner vendor or model. You can also define current limit (default is 600 mA) to limit the modulated mA. "Average CTDIvol (mGy)" (in blue color) will be automatically calculated by implementing slice-specific modulated CTDIvol.
+Tube current modulation strength can be selected among 0.0, 0.25, 0.5, 0.75, and 1.0, which will create a generic modulation curve based on a previously published algorithm. Please note that the algorithm is a generic model not specific to a certain scanner vendor or model. You can also define current limit (default is 600 mA) to limit the modulated mA. "Average CTDI<sub>vol</sub> (mGy)" (in blue color) will be automatically calculated by implementing slice-specific modulated CTDI<sub>vol</sub>.
 
 <img width="281" alt="image" src="https://user-images.githubusercontent.com/22055904/231936672-0cb38bbb-d3bd-4e75-ba94-a942a01d5d2d.png">
 
@@ -50,7 +50,7 @@ The organ names can be copied from the table by selecting the column using a mou
 
 When dose to a large number of patients is of interest, you can use Batch Calculation feature. You can list patient- and scanner-related parameters into a csv-formatted file following the header in the first row. The NCICT folder contains an example batch file, ncict_batch_input.csv, as follows.
 
-Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM strength | CTDI phantom | Average CTDIvol
+Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM strength | CTDI phantom | Average CTDI<sub>vol</sub>
 -- | -- | -- | -- | -- | -- | -- | -- | -- | --
 1 | 1 | 14 | 1 | 85 | 10 | 80 | 0 | 1 | 12
 2 | 1 | 14 | 1 | 85 | 10 | 100 | 0.25 | 1 | 12
@@ -67,9 +67,9 @@ Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM
 - kVp: tube potential
 - TCM strength: number ranging from 0 (no TCM) to 1 (100% TCM)
 - CTDI phantom: 1-16 cm CTDI phantom, 2-32 cm CTDI phantom
-- CTDIvol: volumetric CTDIw
+- CTDI<sub>vol</sub>: volumetric CTDIw
 
-By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the input file and export the output organ doses. Batch Calculation works when you know your own CTDIvol.
+By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the input file and export the output organ doses. Batch Calculation works when you know your own CTDI<sub>vol</sub>.
 
 ### Features under development
 
@@ -86,20 +86,20 @@ By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the inp
   - Error fixed when a blank line remained in the batch file which is sometimes caused by editing csv file in Excel
 - 20211120
   - Tube current profile per image slice is displayed on the left of the phantom picture.
-  - “Average CTDIvol” is displayed when TCM strength is greater than zero.
-  - “Custom CTDIvol” is displayed when CTDIvol is entered by users..
+  - “Average CTDI<sub>vol</sub>” is displayed when TCM strength is greater than zero.
+  - “Custom CTDI<sub>vol</sub>” is displayed when CTDI<sub>vol</sub> is entered by users..
   - Several bugs related to TCM in the batch module were fixed.
 - 20211027
   - Height and weight made uneditable when body size-dependent phantoms selected. The body size is only adjustable using the up and down arrows.
   - Input for pregnant women (phantom group 5) and fetal (phantom group 6) phantoms can be used in batch input
   - Menus for User Manual and User Forum added under “Help” menu
 - 20211021
-  - mA will be calculated from custom CTDIvol values and TCM can be applied to mA
+  - mA will be calculated from custom CTDI<sub>vol</sub> values and TCM can be applied to mA
 - 20210915
   - Bug stopping the program when the batch input file is not available fixed
   - mA and rotation time separated from mAs to properly adjust mA in the TCM mode
   - mA limit added to limit too high mA for obese patients under TCM mode
-  - TCM mode disabled when a custom CTDIvol entered
+  - TCM mode disabled when a custom CTDI<sub>vol</sub> entered
 - 20210520
   - NCICT automatically selects a phantom best matching the height and weight of a patient in the batch mode
 - 20210513 Official release version 3.0.20210513
