@@ -33,7 +33,9 @@ Top, left lateral, and frontal views of the phantom with the selected age and ge
 
 You need to specify the number of ***Monte Carlo history***. You may want to adjust the history by checking the Monte Carlo statistical errors displayed next to the organ doses. From NCIRF version 2.0, multithreading can be used to increase the speed of calculations. You can specify the number of threads you would like to use for Monte Carlo simulations. The dropdown menu contains the number of threads from 1 to 18. The number of threads usually corresponds to the number of CPU cores in your computer. You may enter the number of threads beyond the number of CPU cores, but the performance may not be improved.
 
-When all parameters are defined, Monte Carlo calculations will be performed in the background when you press the button, “Calculate Organ Dose.” The input file will be generated in the background and processed by the GEANT4 module after combining with a phantom lattice file. While Monte Carlo calculation is running, the user interface may look frozen but once Monte Carlo calculations are completed, the interface will come back to normal.
+When all parameters are defined, Monte Carlo calculations will be performed in the background when you press the button, ***Calculate Organ Dose***. The GEANT4 input file will be generated and Monte Carlo radiation transport will be conducted in the background.
+
+*Note: While Monte Carlo calculation is running, the user interface may look frozen but once Monte Carlo calculations are completed, the interface will come back to normal.*
 
 <img width="596" alt="image" src="https://user-images.githubusercontent.com/22055904/232160605-6cbdc164-d726-40bb-9523-7c83a9ec68c0.png">
 
@@ -41,13 +43,17 @@ In test calculations using iMac Pro 2.3 GHz 18-Core Intel Xeon W, the number of 
 
 <img width="584" alt="image" src="https://user-images.githubusercontent.com/22055904/232160702-00357c79-9117-47eb-88e2-66eb68996189.png">
 
-### Batch manager
-
-You can utilize Batch Manager to run multiple input files. You can open Batch Manager by clicking the “Open Batch Manager” button or sending parameters directly by clicking the “Send setting to Batch” button, which will open Batch Manager automatically. The parameters defined in the user interface will be transferred to Batch Manager as shown below. The list of parameters in Batch Manager can be saved using the “Save Batch Set” button and Batch Manager can load an existing batch set file using the “Load Batch Set” button. When you double click each patient row, the setting will be reflected in the user interface. You can start Monte Carlo calculations using the “Run Batch Set” button and when the batch calculations are completed, a message “Batch calculation is completed” will pop up. Due to some technical difficulties, it is impossible to check the status of runs in the current version.
-
 ### Dose output
 
-Whenever Monte Carlo calculations are completed, the organ dose table on the right pane of the user interface will be refreshed with organ absorbed doses (mGy) with Monte Carlo errors (%) next to the organ doses. When any parameters are changed, the organ dose table will be erased for the next Monte Carlo runs. Effective dose (mSv) is calculated based on the tissue weighting factors defined by the ICRP Publication 103.
+Whenever Monte Carlo calculations are completed, the organ dose table on the right pane of the user interface will be refreshed with organ absorbed doses (mGy) with Monte Carlo errors (%) next to the organ doses. When any input parameters are changed, the organ dose table will be erased for the next Monte Carlo runs. Effective dose (mSv) is calculated based on the tissue weighting factors defined by the ICRP Publication 103.
+
+<img width="273" alt="image" src="https://user-images.githubusercontent.com/22055904/232164876-9b9abba8-fbcc-44c4-b78d-367c5ce3c30f.png">
+
+### Batch manager
+
+***Batch Manager*** is available to run multiple input files. You can open ***Batch Manager*** by clicking the ***Open Batch Manager*** button or sending the input parameters directly to ***Batch Manager*** by clicking ***Setting to Batch*** button, which will open ***Batch Manager*** automatically. The parameters defined in the user interface will be transferred to ***Batch Manager*** as shown below. The list of parameters in ***Batch Manager*** can be saved using ***Save Batch Set*** button and ***Batch Manager*** can load an existing batch set file using ***Load Batch Set*** button. When you double click each patient row on ***Batch Manager***, the input parameters will be reflected in the user interface. You can start Monte Carlo calculations using the ***Run Batch Set*** button and when the batch calculations are completed, a message ***Batch calculation is completed*** will pop up. Due to some technical difficulties, it is not possible to check the status of runs in the current version.
+
+<img width="1000" alt="image" src="https://user-images.githubusercontent.com/22055904/232164447-57d0c6e4-d514-4785-bd98-d6c91fac4ade.png">
 
 ## Features under development
 
