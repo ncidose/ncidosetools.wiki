@@ -31,23 +31,45 @@ When CTDIvol is not available, which is mostly the case in dose reconstruction f
 Tube current modulation strength can be selected among 0.0, 0.25, 0.5, 0.75, and 1.0, which will create a generic modulation curve based on a previously published algorithm. Please note that the algorithm is a generic model not specific to a certain scanner vendor or model. You can also define current limit (default is 600 mA) to limit the modulated mA. "Average CTDIvol (mGy)" (in blue color) will be automatically calculated by implementing slice-specific modulated CTDIvol.
 
 <img width="281" alt="image" src="https://user-images.githubusercontent.com/22055904/231936672-0cb38bbb-d3bd-4e75-ba94-a942a01d5d2d.png">
-<img width="137" alt="image" src="https://user-images.githubusercontent.com/22055904/231937140-0b435c67-9459-4840-aae2-45e3514674ba.png">
 
 Effective diameter (cm) will be displayed at the bottom with the two dose descriptors, Dose-Length-Product (DLP) and Size Specific Dose Estimates (SSDE).
 
-
 #### Scan range
-Scan locations (start and end) need to be defined on the phantom selected from STEP1.  You have three options.  First, the red bars on the phantom can be dragged using a mouse to adjust scan locations.  The other option is for you to enter scan locations in the two boxes at the bottom: scan start and scan end.  The values are the distance from the top of the phantom (e.g., 10 cm of scan start means scan starts at 10 cm below the top of the head).  Once the values are entered, the location of the red bars is automatically adjusted.  The last option is selecting “Predefined protocol”, which is based on the protocol from the National Institutes of Health Clinical Center.  There are seven options including head, neck, chest, abdomen, pelvis, abdomen-pelvis (AP), and chest-abdomen-pelvis (CAP).  Once the protocol is selected, the red bars on the phantom are automatically adjusted.  The predefined protocol will be kept at the same location although new phantoms are selected in STEP1.
+Scan coverage (start and end location) need to be defined on the phantom selected. You have three options.  First, the red box drawn on the phantom's frontal and rear views can be dragged using a cursor to adjust scan locations. The Second option is to directly enter scan locations in the two boxes at the bottom: scan start and scan end.  The values represent the distance from the top of the phantom (e.g., 10 cm of scan start means scan starts at 10 cm from the top of the head). Once the values are entered, the location of the red box is automatically adjusted. The last option is selecting a protocol from “Predefined protocol” menu, which is based on the protocol used in the National Institutes of Health Clinical Center. There are seven scan protocols: head, neck, chest, abdomen, pelvis, abdomen-pelvis (AP), and chest-abdomen-pelvis (CAP). Once the protocol is selected, the red box on the phantom is automatically adjusted. The scan coverage will be automatically adjusted based on the anatomical landmarks when the phantom selection is changed.
 
 <img width="650" alt="image" src="https://user-images.githubusercontent.com/22055904/231937560-bfdf708d-ae8b-4d03-bf6b-d808b5766592.png">
 
-
 #### Dose output
-Once STEP1 through STEP3 is completed, organ absorbed doses (mGy) and effective dose (mSv) are displayed in the table on the right.  Whenever doses are updated (e.g., when new phantom, another gender, the body size is selected, or when new scan parameters or scan locations are entered), the organ and effective doses are automatically copied to Clipboard, which can be easily pasted into other documents such as MS Word, Excel, etc.  The organ names can be copied from the table by selecting the column using a mouse.  The table includes all organs for which tissue weighting factors from ICRP Publication 103 are defined.  It should be noted that some organ doses are rough estimations of more accurate doses to thin radiosensitive layers: the lenses, stomach wall, skin, urinary bladder, colon, small intestine.  Depending on the gender selected, gender-specific organs show zero dose (e.g., dose to the prostate and testes will be zero for females).  Active and shallow (bone surface in the old ICRP definition) marrow doses are calculated from fluence to spongiosa region within the skeleton combined with dose response function derived from Monte Carlo calculation for detailed spongiosa structure models.  It should be also noted that the effective dose (mSv) displayed at the bottom row is not what ICRP defines.  Gender-specific organ doses need to be averaged across males and females to obtain an effective dose based on the ICRP definition.  The effective dose calculated for a male or female patient here is a gender-specific quantity that may be used for comparison by protocols, hospitals, scanners, etc.
+Once all steps mentioned above are completed, organ absorbed doses (mGy) and effective dose (mSv) are displayed in the table on the right. The resulting doses are automatically copied to Clipboard so they can be pasted to other documents such as Microsoft Word, Excel, and, etc.
 
-#### Batch dose calculations
+The organ names can be copied from the table by selecting the column using a mouse. The table includes all organs for which tissue weighting factors from ICRP Publication 103 are defined. Depending on the phantom's gender, the organs of opposite gender are zero (e.g., dose to the prostate and testes will be zero for female phantoms). Active and shallow marrow (bone surface in the former ICRP definition) doses are calculated from fluence passing through the spongiosa region within the skeleton combined with dose response function derived from Monte Carlo simulation of detailed spongiosa structure models. It should be also noted that gender-specific organ doses need to be averaged across male and female phantoms to derive effective dose based on the ICRP Publication 103 definition. The effective dose calculated for a male or female patient here is a gender-specific quantity that may be used for comparison of doses by protocol, hospital, scanner, and etc.
 
-You can list patient and scan parameters into a csv-formatted file (see ncict_batch_input.csv included in the folder, NCICT3.XX) following the header (the first line of the batch input file). NCICT can import the input file and export the output organ doses. For now, the batch mode works when you know your own CTDIvol. The parameters required for batch runs include: Patient ID, Scan Start (cm), Scan End (cm), Phantom Group (1-pediatric female, 2-pediatric male, 3-adult female, 4-adult male, 5-fetus, 6-pregnant woman), Height (cm), Weight (kg), kVp, TCM Strength (0,0.25,0.5,0.75, and 1), CTDI phantom (1-16cm,2-32cm), CTDIvol(mGy). When you want to use the phantom group 5 (fetal dose) or 6 (pregnant women dose), the height and weight must be inputted as follows: phantom group = 5 (fetus phantoms), height = 164 (pregnant women height), weight = 10 (fetus gestational age in weeks), if you want to calculate fetal dose for the 10-month-old fetus).
+<img width="253" alt="image" src="https://user-images.githubusercontent.com/22055904/232103298-26b49011-1a4c-488d-bcd8-801c7b0026f6.png">
+
+#### Batch calculation
+
+When dose to a large number of patients is of interest, you can use Batch Calculation feature. You can list patient- and scanner-related parameters into a csv-formatted file following the header in the first row. The NCICT folder contains an example batch file, ncict_batch_input.csv, as follows.
+
+Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM strength | CTDI phantom | Average CTDIvol
+-- | -- | -- | -- | -- | -- | -- | -- | -- | --
+1 | 1 | 14 | 1 | 85 | 10 | 80 | 0 | 1 | 12
+2 | 1 | 14 | 1 | 85 | 10 | 100 | 0.25 | 1 | 12
+3 | 23 | 39 | 2 | 115 | 15 | 80 | 0 | 1 | 10
+4 | 23 | 39 | 2 | 115 | 15 | 100 | 0.25 | 1 | 12
+5 | 43 | 81 | 3 | 150 | 40 | 100 | 0 | 1 | 20
+
+- Patient ID: numerical ID number for patients
+- Scan Start: the distance (cm) of scan start from the top of the phantom's head
+- Scan End: the distance (cm) of scan end from the top of the phantom's head
+- Phantom Group: 1-pediatric female,2-pediatric male,3-adult female,4-adult male,5-fetus,6-pregnant woman
+- Height: height of the patient in cm
+- Weight: weight of the patient in cm
+- kVp: tube potential
+- TCM strength: number ranging from 0 (no TCM) to 1 (100% TCM)
+- CTDI phantom: 1-16 cm CTDI phantom, 2-32 cm CTDI phantom
+- CTDIvol: volumetric CTDIw
+
+By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the input file and export the output organ doses. Batch Calculation works when you know your own CTDIvol.
 
 ### Features under development
 
