@@ -9,7 +9,7 @@ It is essential to input the details of a patient whose organ dose is sought. Th
 
 <img width="276" alt="image" src="https://user-images.githubusercontent.com/22055904/231934917-c8e44ac5-617c-40ea-ae5d-dd0494b1037f.png">
 
-Another scenario is when the height and weight of the patient are available. You can now ignore age but directly use height and weight for more accurate dose calculations. Please choose “Age Group” between “Pediatric” and “Adult” and then select gender. Within the age group, you can choose height and weight by referring to phantom maps, which will be displayed in a separate window when the button, “Show Phantom Height Weight Map”, is clicked. The height and weight distribution corresponds that of the body size-dependent phantom library.
+Another scenario is when the height and weight of the patient are available. You can now ignore age but directly use height and weight for more accurate dose calculations. Please choose ***Age Group*** between ***Pediatric*** and ***Adult*** and then select gender. Within the age group, you can choose height and weight by referring to phantom maps, which will be displayed in a separate window when the button, ***Show Phantom Height Weight Map***, is clicked. The height and weight distribution corresponds that of the body size-dependent phantom library.
 
 <img width="276" alt="image" src="https://user-images.githubusercontent.com/22055904/231935316-6a20afdb-0ac0-4b6a-b2ee-9607368eed13.png">
 
@@ -20,7 +20,7 @@ You can select ***Fetus*** tab to calculate fetal organ doses or ***Mother*** ta
 
 #### Scanner parameters
 
-The next step is to input the technical parameters of your CT scanner. There can be two different scenarios. First, you may have CTDI<sub>vol</sub> available from your CT scanner, which is usually included in the dose (or protocol) page after the scan is completed. You will also need CTDI phantom type (16 cm head phantom or 32 cm body phantom) and tube potential (kVp) on which your CTDI<sub>vol</sub> is based. Please select the head or body filter, input CTDI<sub>vol</sub>, and then skip to the next step, “Scan range.” When a custom CTDI<sub>vol</sub> is entered, "Custom CTDI<sub>vol</sub> (mGy)" in blue color will be displayed.
+The next step is to input the technical parameters of your CT scanner. There can be two different scenarios. First, you may have CTDI<sub>vol</sub> available from your CT scanner, which is usually included in the dose (or protocol) page after the scan is completed. You will also need CTDI phantom type (16 cm head phantom or 32 cm body phantom) and tube potential (kVp) on which your CTDI<sub>vol</sub> is based. Please select the head or body filter, input CTDI<sub>vol</sub>, and then skip to the next step, ***Scan range***. When a custom CTDI<sub>vol</sub> is entered, ***Custom CTDI<sub>vol</sub> (mGy)*** in blue color will be displayed.
 
 <img width="280" alt="image" src="https://user-images.githubusercontent.com/22055904/231936362-233abaab-d3ee-41d7-9e09-fa9342ffb2ae.png">
 
@@ -28,11 +28,11 @@ When CTDI<sub>vol</sub> is not available, which is mostly the case in dose recon
 
 <img width="276" alt="image" src="https://user-images.githubusercontent.com/22055904/231936637-383d9c83-d599-4c38-93d5-446f96136165.png">
 
-Tube current modulation strength can be selected among 0.0, 0.25, 0.5, 0.75, and 1.0, which will create a generic modulation curve based on a previously published algorithm. Please note that the algorithm is a generic model not specific to a certain scanner vendor or model. You can also define current limit (default is 600 mA) to limit the modulated mA. "Average CTDI<sub>vol</sub> (mGy)" (in blue color) will be automatically calculated by implementing slice-specific modulated CTDI<sub>vol</sub>.
+Tube current modulation strength can be selected among 0.0, 0.25, 0.5, 0.75, and 1.0, which will create a generic modulation curve based on a previously published algorithm. Please note that the algorithm is a generic model not specific to a certain scanner vendor or model. You can also define current limit (default is 600 mA) to limit the modulated mA. ***Average CTDI<sub>vol</sub> (mGy)*** (in blue color) will be automatically calculated by implementing slice-specific modulated CTDI<sub>vol</sub>.
 
 <img width="281" alt="image" src="https://user-images.githubusercontent.com/22055904/231936672-0cb38bbb-d3bd-4e75-ba94-a942a01d5d2d.png">
 
-Effective diameter (cm) will be displayed at the bottom with the two dose descriptors, Dose-Length-Product (DLP) and Size Specific Dose Estimates (SSDE).
+***Effective diameter (cm)*** will be displayed at the bottom with the two dose descriptors, ***Dose-Length-Product*** (DLP) and ***Size Specific Dose Estimates*** (SSDE).
 
 #### Scan range
 Scan coverage (start and end location) need to be defined on the phantom selected. You have three options.  First, the red box drawn on the phantom's frontal and rear views can be dragged using a cursor to adjust scan locations. The Second option is to directly enter scan locations in the two boxes at the bottom: scan start and scan end.  The values represent the distance from the top of the phantom (e.g., 10 cm of scan start means scan starts at 10 cm from the top of the head). Once the values are entered, the location of the red box is automatically adjusted. The last option is selecting a protocol from “Predefined protocol” menu, which is based on the protocol used in the National Institutes of Health Clinical Center. There are seven scan protocols: head, neck, chest, abdomen, pelvis, abdomen-pelvis (AP), and chest-abdomen-pelvis (CAP). Once the protocol is selected, the red box on the phantom is automatically adjusted. The scan coverage will be automatically adjusted based on the anatomical landmarks when the phantom selection is changed.
