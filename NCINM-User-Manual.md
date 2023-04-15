@@ -55,7 +55,7 @@ When you click the button, ***Initialize parameters***, the administered activit
   - Mismatch between radionuclides and radiopharmaceuticals fixed
   - Names of radiopharmaceuticals sorted in alphabetical order
   - Effective dose calculation algorithm revised
-- 20221214 Official release version 2.0.20221214
+- **20221214 Official release version 2.0.20221214**
   - NCINM2.0 published: Villoing et al., “Organ dose calculator for diagnostic nuclear medicine patients based on the ICRP reference voxel phantoms and biokinetic models,” BPEX 9:015004 (2023)
   - For the ICRP pediatric and adult phantoms, when blood is the source, the target region mass now includes blood mass, which is consistent with ICRP Publication 133.
   - Biokinetic data extended to 230 radiopharmaceuticals (ICRP 53, 80, 106, 128)
@@ -87,12 +87,12 @@ When you click the button, ***Initialize parameters***, the administered activit
   - Menus for User Manual and User Forum added under “Help” menu
 - 20210515
   - Blood mass was added to the target organ mass in the ICRP pediatric reference phantoms (consistent with the ICRP adult phantoms in Publication 133)
-- 20210513 Official release version 2.0.20210301
+- **20210513 Official release version 2.0.20210301**
   - Biokinetic models for 12 radiopharmaceuticals extracted from several ICRP Publications
   - S values from the 12 ICRP reference pediatric and adult phantoms added
 - 20200720
   - NCINM1.0 published: Villoing et al., “NCINM: organ dose calculator for patients undergoing nuclear medicine procedures,” BPEX 6:055010  (2020)
-- 20200312 Official release version 3.0.20200312
+- **20200312 Official release version 3.0.20200312**
   - Comprehensive benchmarking conducted with OLINDA/EXM1.0 and IDAC2.1
 - 20190822
   - NCINM1.0 created based on the 12 NCI phantoms
