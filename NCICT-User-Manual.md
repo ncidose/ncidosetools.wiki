@@ -79,7 +79,7 @@ By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the inp
 
 ### Version history
 
-- 20221214 Official release version 3.0.20221123
+- **20221214 Official release version 3.0.20221123**
 - 20221123
   - NCICT2.0 published: Lee et al. “CT organ dose calculator size adaptive for pediatric and adult patients,” BPEX 8:065020 (2022)
 - 20211123
@@ -102,12 +102,12 @@ By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the inp
   - TCM mode disabled when a custom CTDI<sub>vol</sub> entered
 - 20210520
   - NCICT automatically selects a phantom best matching the height and weight of a patient in the batch mode
-- 20210513 Official release version 3.0.20210513
+- **20210513 Official release version 3.0.20210513**
   - A batch function added (see the template input file: ncict_batch_input.csv)
   - Tube current modulation added based on generic modulation profiles
 - 20210307
   - Effective diameter for pregnant women phantoms added
-- 20200312 Official release version 3.0.20200312
+- **20200312 Official release version 3.0.20200312**
   - Speed up the scan range dragging on Windows version
 - 20191205
   - Mother’s dose added, NCICT 3.0.20191205
@@ -115,7 +115,7 @@ By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the inp
 - 20190301
   - Eight pregnant phantoms with fetus added. Fetal organ dose made available.
   - NCICT3.0 Build 20190301 launched
-- 20181118 Official release version 2.0.20181118
+- **20181118 Official release version 2.0.20181118**
   - 98 more adult phantoms were added to the dose library, completing all 351 phantoms
   - NCICTX presented at AAPM 2018, NCICTX renamed to NCICT 2.0.20181118
 - 20160401
@@ -124,7 +124,7 @@ By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the inp
 - 20151201
   - NCICT1.0 published in Journal of Radiological Protection: Lee et al. JRP 2015
   - NCICT1.0 presented at RSNA 2015
-- 20141201 Official release version 1.0.20141201
+- **20141201 Official release version 1.0.20141201**
   - ICRP pediatric and adult phantoms replaced NCI phantoms: NCICT 1.0.20141201
 - 20120418
   - MATLAB version translated into Visual Basic 6.0 version of NCICT 1.0.20120418
