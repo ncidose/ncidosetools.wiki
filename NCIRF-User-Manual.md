@@ -64,7 +64,7 @@ Whenever Monte Carlo calculations are completed, the organ dose table on the rig
 
 ## Version history
 
-- 20221214 Official release version 2.0.20220418
+- **20221214 Official release version 2.0.20220418**
 - 20220418
   - Bug not reflecting custom angles fixed
 - 20220317
@@ -80,7 +80,7 @@ Whenever Monte Carlo calculations are completed, the organ dose table on the rig
   - Multithread number can be specified with calculation time (min) displayed
   - No need to install under Documents folder (required for NCIRF1.0)
   - Arm-raised and arm-lowered phantoms available
-- 20211206 Official release version 1.0.20211206
+- **20211206 Official release version 1.0.20211206**
   - Support multithreading for Windows version
   - Bug reported: skeletal doses get zeros
 - 20210926
