@@ -78,7 +78,8 @@ By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the inp
 - Lymph node dose
 
 ### Version history
-
+- 20230428
+  - Frontal and rear views of the ICRP phantoms revised
 - **20221214 Official release version 3.0.20221123**
 - 20221123
   - NCICT2.0 published: Lee et al. “CT organ dose calculator size adaptive for pediatric and adult patients,” BPEX 8:065020 (2022)
