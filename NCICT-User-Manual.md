@@ -1,4 +1,4 @@
-### Introductions
+### Introduction
 The National Cancer Institute dosimetry system for Computed Tomography (NCICT) is a computer software application which can estimate the doses of radiation absorbed by organs and the effective dose for those having computed tomography (CT) scans. This program is built on an extensive compilation of organ dose conversion coefficients pre-calculated by Monte Carlo radiation transport simulations using multiple sets of computational human phantoms combined with a reference CT scanner. Organ dose calculation is conducted in four steps as described below: input patient characteristics, input scanner parameters, input scan coverage, and output of organ and effective doses. The Batch Calculation mode can automate dose measurements.
 
 ### Calculation steps
@@ -68,6 +68,8 @@ Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM
 - TCM strength: number ranging from 0 (no TCM) to 1 (100% TCM)
 - CTDI phantom: 1-16 cm CTDI phantom, 2-32 cm CTDI phantom
 - CTDI<sub>vol</sub>: volumetric CTDIw
+
+If you select the Phantom Group 5 (fetus) or 6 (pregnant women), the height should be 164 (reference height of an adult female) and the weight should be the gestational age (8, 10, 15, 20, 25, 30, 35, 38). Suppose you intend to compute the organ doses for a 35-week fetus or a pregnant woman at 20-week pregnancy. To do so, you would need to refer to the following information: for the fetus, the phantom group is 5, height is 146, and weight is 35; for the pregnant woman, the phantom group is 6, height is 164, and weight is 20.
 
 By clicking "Read Batch Input" under "Batch Run" menu, NCICT will import the input file and export the output organ doses. Batch Calculation works when you know your own CTDI<sub>vol</sub>.
 
