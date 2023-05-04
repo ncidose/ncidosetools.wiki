@@ -1,4 +1,4 @@
-### Introduction
+### Introductions
 The National Cancer Institute dosimetry system for Computed Tomography (NCICT) is a computer software application which can estimate the doses of radiation absorbed by organs and the effective dose for those having computed tomography (CT) scans. This program is built on an extensive compilation of organ dose conversion coefficients pre-calculated by Monte Carlo radiation transport simulations using multiple sets of computational human phantoms combined with a reference CT scanner. Organ dose calculation is conducted in four steps as described below: input patient characteristics, input scanner parameters, input scan coverage, and output of organ and effective doses. The Batch Calculation mode can automate dose measurements.
 
 ### Calculation steps
