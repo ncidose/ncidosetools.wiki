@@ -1,3 +1,5 @@
+<img width="300" alt="image" src="https://user-images.githubusercontent.com/22055904/233450972-15856234-7bf7-4035-9e56-cdd239c9d07d.png">
+
 ## Introduction
 
 National Cancer Institute dosimetry system for Radiography and Fluoroscopy (NCIRF) is a computer software to estimate organ and effective doses for patients undergoing diagnostic radiography and fluoroscopy, and fluoroscopically guided interventional fluoroscopy procedures. The program is based on computational human phantoms combined with a streamlined GEANT4 Monte Carlo radiation transport package. Different from NCICT and NCINM, which are based on the pre-calculated dose conversion coefficients, NCIRF features direct Monte Carlo radiation transport with user input data.
