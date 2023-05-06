@@ -44,9 +44,3 @@ The ***OUTPUT PANEL*** includes the list of target regions, organ mass (g), dose
 ### Initialize parameters
 
 When you click the button, ***Initialize parameters***, the administered activity, residence time, and organ doses will be set zeros.
-
-## Features under development
-
-- Body size-dependent S values for skinny and obese patients
-- S values for additional radionuclides
-- Monte Carlo errors
