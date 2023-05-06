@@ -56,10 +56,3 @@ Whenever Monte Carlo calculations are completed, the organ dose table on the rig
 ***Batch Manager*** is available to run multiple input files. You can open ***Batch Manager*** by clicking the ***Open Batch Manager*** button or sending the input parameters directly to ***Batch Manager*** by clicking ***Setting to Batch*** button, which will open ***Batch Manager*** automatically. The parameters defined in the user interface will be transferred to ***Batch Manager*** as shown below. The list of parameters in ***Batch Manager*** can be saved using ***Save Batch Set*** button and ***Batch Manager*** can load an existing batch set file using ***Load Batch Set*** button. When you double click each patient row on ***Batch Manager***, the input parameters will be reflected in the user interface. You can start Monte Carlo calculations using the ***Run Batch Set*** button and when the batch calculations are completed, a message ***Batch calculation is completed*** will pop up. Due to some technical difficulties, it is not possible to check the status of runs in the current version.
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/22055904/232164447-57d0c6e4-d514-4785-bd98-d6c91fac4ade.png">
-
-## Features under development
-
-- Create MCNP6 input files from Batch Manager
-- Extend the phantom library to include body size-dependent phantoms
-- Pregnant phantoms with fetal phantoms
-- Custom x-ray spectrum
