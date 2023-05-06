@@ -32,18 +32,3 @@ Reference|[Lee 2010](https://pubmed.ncbi.nlm.nih.gov/20019401/)|[Geyer 2014](htt
 
 - Detailed organ models: heart, brain
 - Implementation of lymphatic nodes into the body size-dependent library
-
-## Version history
-
-- 20221214 Official release
-- 20211208
-  - ICRP reference pediatric and adult phantoms in DICOM-RT format available with and without arms
-- 20190101
-  - Methods to convert the binary format into DICOM-CT and DICOM-structure developed
-  - The reference size and body size-dependent libraries were converted.
-- 20140101
-  - Body size-dependent phantom library completed in collaboration with the University of Florida
-  - The phantoms available in binary voxel format
-- 20100101
-  - Reference size pediatric and adult male and female phantoms (n=12) completed
-  - The phantoms available in binary voxel format
