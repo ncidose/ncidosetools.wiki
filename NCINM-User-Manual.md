@@ -1,3 +1,5 @@
+<img width="300" alt="image" src="https://user-images.githubusercontent.com/22055904/233450972-15856234-7bf7-4035-9e56-cdd239c9d07d.png">
+
 ## Introduction
 
 National Cancer Institute dosimetry system for Nuclear Medicine (NCINM) is a computer software which can estimate organ and effective doses for patients undergoing nuclear medicine procedures. The program is based on a comprehensive library of S values, organ absorbed dose per administered activity, calculated through Monte Carlo radiation transport techniques for up to 70 source and 60 target regions within a series of computational human phantoms. Organ doses can be calculated using the following user input: patient characteristics, radionuclide or radiopharmaceuticals, administered activity, and biokinetic data.
