@@ -25,7 +25,7 @@ When you do not know the biokinetic data of the radiopharmaceutical of interest,
 
 ### Administered activity
 
-You need to input administered activity in MBq or mCi. The value entered in either unit will be automatically converted to the other unit. When ***Radiopharmaceutical*** tab is selected, organ doses will be calculated at this time when administered activity is entered. If ***Radionuclide*** tab is selected, you need to enter biokinetic data to calculate organ doses.
+You need to input administered activity in MBq or mCi (default value 3700 MBq prefilled). The value entered in either unit will be automatically converted to the other unit. When ***Radiopharmaceutical*** tab is selected, organ doses will be calculated at this time when administered activity is entered. If ***Radionuclide*** tab is selected, you need to enter biokinetic data to calculate organ doses.
 
 <img width="258" alt="image" src="https://user-images.githubusercontent.com/22055904/232154658-6bb2bda9-b294-4ced-996e-c890bbdbf490.png">
 
