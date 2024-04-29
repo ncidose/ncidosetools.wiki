@@ -74,3 +74,9 @@ Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM
 If you select the Phantom Group 5 (fetus) or 6 (pregnant women), the height should be 164 (reference height of an adult female) and the weight should be the gestational age (8, 10, 15, 20, 25, 30, 35, 38). Suppose you intend to compute the organ doses for a 35-week fetus or a pregnant woman at 20-week pregnancy. To do so, you would need to refer to the following information: for the fetus, the phantom group is 5, height is 146, and weight is 35; for the pregnant woman, the phantom group is 6, height is 164, and weight is 20.
 
 By clicking ***Read Batch Input*** under ***Batch Run*** menu, NCICT will import the input file and export the output organ doses. Batch Calculation works when you know your own CTDI<sub>vol</sub>.
+
+#### How to Access the NCI dose tools
+- Non-Commercial Research Use
+There is no charge to use these resources for non-commercial research purposes. Please click [Software Transfer Agreement form](https://dceg.cancer.gov/tools/radiation-dosimetry-tools/ncidose-software-transfer-agreement.pdf), fill out the form in your web browser*, save it to your computer, then obtain the signatures and submit it to [Dr. Choonsik Lee](mailto:choonsik.lee@nih.gov).
+- Commercial Use
+Contact [Dr. Kevin Chang](mailto:changke@mail.nih.gov) of the NCI Technology Transfer Center to discuss accessing the free trial version and the licensing process for commercial use.
