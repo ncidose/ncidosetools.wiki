@@ -44,3 +44,9 @@ The ***OUTPUT PANEL*** includes the list of target regions, organ mass (g), dose
 ### Initialize parameters
 
 When you click the button, ***Initialize parameters***, the administered activity, residence time, and organ doses will be set zeros.
+
+#### How to Access the NCI dose tools
+- Non-Commercial Research Use
+There is no charge to use these resources for non-commercial research purposes. Please click [Software Transfer Agreement form](https://dceg.cancer.gov/tools/radiation-dosimetry-tools/ncidose-software-transfer-agreement.pdf), fill out the form in your web browser*, save it to your computer, then obtain the signatures and submit it to [Dr. Choonsik Lee](mailto:choonsik.lee@nih.gov).
+- Commercial Use
+Contact [Dr. Kevin Chang](mailto:changke@mail.nih.gov) of the NCI Technology Transfer Center to discuss accessing the free trial version and the licensing process for commercial use.
