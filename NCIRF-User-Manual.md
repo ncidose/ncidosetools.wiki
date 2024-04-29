@@ -58,3 +58,9 @@ Whenever Monte Carlo calculations are completed, the organ dose table on the rig
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/22055904/236650075-37e88aa8-230e-4567-b649-82a0e46f9e40.png">
 
 When you click ***Generate MCNP input*** button, the input files (main input deck + lattice files) for MCNPX or MCNP6 will be generated within a user-defined folder.
+
+#### How to Access the NCI dose tools
+- Non-Commercial Research Use
+There is no charge to use these resources for non-commercial research purposes. Please click [Software Transfer Agreement form](https://dceg.cancer.gov/tools/radiation-dosimetry-tools/ncidose-software-transfer-agreement.pdf), fill out the form in your web browser*, save it to your computer, then obtain the signatures and submit it to [Dr. Choonsik Lee](mailto:choonsik.lee@nih.gov).
+- Commercial Use
+Contact [Dr. Kevin Chang](mailto:changke@mail.nih.gov) of the NCI Technology Transfer Center to discuss accessing the free trial version and the licensing process for commercial use.
