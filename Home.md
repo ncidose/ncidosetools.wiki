@@ -3,6 +3,6 @@
 Manuals for the NCI Dose Tools:
 
 - [NCICT](https://github.com/ncidosimetry/ncidose_manuals/wiki/NCICT-User-Manual)
-- [NCINM](https://github.com/ncidosimetry/ncidose_manuals/wiki/NCINM-User-Manuel)
+- [NCINM](https://github.com/ncidosimetry/ncidose_manuals/wiki/NCINM-User-Manual)
 - [NCIRF](https://github.com/ncidosimetry/ncidose_manuals/wiki/NCIRF-User-Manual)
 - [PHANTOM](https://github.com/ncidosimetry/ncidose_manuals/wiki/PHANTOM-User-Manual)
