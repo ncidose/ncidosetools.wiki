@@ -1,1 +1,0 @@
-The manual links direct you to a public GitHub repository at [github.com/ncidosimetry/ncidose_manuals](https://github.com/ncidosimetry/ncidose_manuals) dedicated to user manuals, ensuring broader accessibility beyond the current private repository. Clicking the links will take you to the user manual repository.
