@@ -1,21 +1,29 @@
-<img width="477" alt="Screenshot 2024-12-12 at 5 30 06 PM" src="https://github.com/user-attachments/assets/83ec226a-28a5-4a74-b858-ba3edae96edc" />
+# NCIRF3.0
+
+<img width="1481" alt="image" src="https://github.com/user-attachments/assets/c8ab733c-8a23-4258-9207-e3049a6a922e" />
 
 ## Introduction
 
-National Cancer Institute dosimetry system for Radiography and Fluoroscopy (NCIRF) is a computer software to estimate organ and effective doses for patients undergoing diagnostic radiography and fluoroscopy, and fluoroscopically guided interventional fluoroscopy procedures. The program is based on computational human phantoms combined with a streamlined GEANT4 Monte Carlo radiation transport package. Different from NCICT and NCINM, which are based on the pre-calculated dose conversion coefficients, NCIRF features direct Monte Carlo radiation transport with user input data.
+The National Cancer Institute Dosimetry System for Radiography and Fluoroscopy (NCIRF) is a software tool designed to estimate organ and effective doses for patients undergoing diagnostic radiography, fluoroscopy, and fluoroscopically guided interventional procedures. The program utilizes computational human phantoms integrated with a streamlined GEANT4 Monte Carlo radiation transport package. Unlike NCICT and NCINM, which rely on pre-calculated dose conversion coefficients, NCIRF performs direct Monte Carlo radiation transport based on user-provided input data.
 
 ## Calculation steps
 
 ### Patient characteristics
 
-Two libraries of the computational human phantoms are implemented into NCIRF2.0: the reference size phantoms with the arms raised and lowered. You can select the arm posture between ***Raised*** and ***Lowered***. Next, You can input the age and gender of the patient. You can select the patient’s age from five age groups: newborn, 1, 5, 10, 15 years, and adult (generally assumed to be over 20 years). When you have patients with in-between ages not matching the ICRP age group, you may want to (1) interpolate organ doses calculated from younger and older ages (e.g., interpolate doses of 1-year and 5-year phantoms when you have 3-year-old patient), or (2) choose age group closest to your patient (e.g., select 5 years when your patient is 4-year). When age and gender are selected, the reference height and weight corresponding to the reference individual defined by International Commission on Radiological Protection (ICRP) will be displayed (not editable).
+Two libraries of the computational human phantoms are implemented into NCIRF3.0: the reference size phantoms (**Reference size** tab) and body size-specific phantoms (**Size-specific** tab) with various height and mass.
 
-<img width="274" alt="image" src="https://user-images.githubusercontent.com/22055904/232157848-332053cb-6a40-47b3-88f8-68a0c1d07588.png">
-<img width="271" alt="image" src="https://user-images.githubusercontent.com/22055904/232157959-9c5270c9-a22a-417c-a69a-897076b9d499.png">
+<img width="268" alt="image" src="https://github.com/user-attachments/assets/d0b654c4-f9c7-4a9b-8cb7-edca3ec893aa" />
+<img width="275" alt="image" src="https://github.com/user-attachments/assets/b4091c9c-13bf-4bc3-b957-a3872bde8fbf" />
+
+The **Reference Size** phantoms are categorized based on body posture: arms **Raised**, arms **Lowered**, and arms **Rotated**. Users can specify the patient's age and gender. Age selection includes five groups: newborn, 1, 5, 10, 15 years, and adult (typically considered over 20 years). For patients with ages that fall between the ICRP-defined groups, users may: (1) interpolate organ doses between younger and older age groups (e.g., interpolate doses from the 1-year and 5-year phantoms for a 3-year-old patient), or (2) select the age group closest to the patient’s age (e.g., use the 5-year group for a 4-year-old patient). Once age and gender are selected, the reference height and weight for the corresponding reference individual, as defined by the International Commission on Radiological Protection (ICRP), will be displayed. These values are fixed and cannot be edited.
+
+The **Size-Specific** phantoms include 169 pediatric models (79 males and 90 females) and 193 adult models (93 males and 100 females) with a range of heights and weights. Users can select the **Age Group** (pediatric or adult) and **Gender** (male or female). After selection, they can adjust the patient's **Height** (in cm) and **Weight** (in kg) using the up and down arrows next to the respective input boxes. A **Phantom Height-Weight Map** is provided below for reference. Selecting the appropriate **Age Group** is essential for NCIRF to accurately calculate active and shallow bone marrow doses by applying the correct age-dependent dose response functions.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/fab3cb26-9c50-4511-afe2-dd4610517b25" />
 
 ### X-ray beam data
 
-Next, you need to select x-ray beam characteristics. A series of x-ray energy spectra, combinations of the peak tube potential and half-value layer, can be selected from the list. Other parameters such as source-to-isocenter distance (cm), field width at isocenter (cm), and field height at isocenter (cm) can be entered or adjusted using the up and down arrows right next to the text boxes. Changes in the size of the beam field will be automatically reflected on the phantom pictures. It is important to note that ***Source Isocenter Distance*** is not reflected on the phantom pictures due to the limitation of space. Lastly, Dose Area Product (Gy-cm2) needs to be entered, which will be used to convert Monte Carlo organ dose (absorbed dose per particle launched) to absolute doses.
+Next, users need to select x-ray beam characteristics. A series of x-ray energy spectra, combinations of the peak tube potential and half-value layer, can be selected from the list. Other parameters such as source-to-isocenter distance (SID) (cm), field width (cm) and field height (cm) at isocenter can be entered or adjusted using the up and down arrows right next to the text boxes. Changes in the size of the beam field will be automatically reflected on the phantom pictures. It is important to note that ***Source Isocenter Distance*** is not reflected on the phantom pictures due to the limitation of space. Lastly, Dose Area Product (Gy-cm2) needs to be entered, which will be used to convert Monte Carlo organ dose (absorbed dose per particle launched) to absolute doses.
 
 <img width="273" alt="image" src="https://user-images.githubusercontent.com/22055904/232158863-b360d75f-2f02-429f-a98a-99d4a1eee51b.png">
 
