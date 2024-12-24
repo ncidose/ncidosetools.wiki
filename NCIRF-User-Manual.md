@@ -91,15 +91,13 @@ Starting from NCIRF version 2.0, the peak skin dose (PSD) is also calculated thr
 
 ### Batch manager
 
-**Batch Manager** is available to automatically run multiple input files. There are two versions of **Batch Manager** available from NCIRF version 3.0 for **Reference size** phantoms and **Size-specific** phantoms. **Batch Manager** corresponding to the phantom libraries selected from **Reference size** or **Size-specific** tabs will be popped up. Depending on the phantom library currently selected, it is reflected to the button: **Batch Manager - Reference size** or **Batch Manager - Size-specific**. Different **Batch Manager** will be opened when those buttons are clicked. Once **Batch Manager** is opened, all user input parameters are transferred to **Batch Manager** when **Send setting to Batch Manager** button is clicked.
+**Batch Manager** is available to automatically run multiple input files. There are two versions of **Batch Manager** available from NCIRF version 3.0 for **Reference size** phantoms and **Size-specific** phantoms. **Batch Manager** corresponding to the phantom libraries selected from **Reference size** or **Size-specific** tabs will be popped up. Depending on the phantom library currently selected, it is reflected to the button: **Batch Manager - Reference size** or **Batch Manager - Size-specific**. Different **Batch Manager** will be opened when those buttons are clicked.Both **Batch Manager** tools list the same parameters, except for those related to the phantom. **Batch Manager - Reference Size** includes the **Phtm Lib**, which represents (1) arms raised, (2) arms lowered, and (3) arms rotated. Meanwhile, **Batch Manager - Size-specific** includes **PhtGrp**, representing (1) pediatric female, (2) pediatric male, (3) adult female, and (4) adult male, as well as **Height** and **Weight** parameters.
+
+<img width="1100" alt="image" src="https://github.com/user-attachments/assets/d4b8ee82-b5b1-48ed-aa96-55bbcee0f896" />
 
 <img width="1100" alt="image" src="https://github.com/user-attachments/assets/5760a0ca-78fb-4f67-868c-14670d74fb57" />
 
-The list of parameters in ***Batch Manager*** can be saved using ***Save Batch Set*** button and ***Batch Manager*** can load an existing batch set file using ***Load Batch Set*** button. When you double click each patient row on ***Batch Manager***, the input parameters will be reflected in the user interface. You can start Monte Carlo calculations using the ***Run Batch Set*** button and when the batch calculations are completed, a message ***Batch calculation is completed*** will pop up. Due to some technical difficulties, it is not possible to check the status of runs in the current version.
-
-<img width="1000" alt="image" src="https://user-images.githubusercontent.com/22055904/236650075-37e88aa8-230e-4567-b649-82a0e46f9e40.png">
-
-When you click ***Generate MCNP input*** button, the input files (main input deck + lattice files) for MCNPX or MCNP6 will be generated within a user-defined folder.
+Once the **Batch Manager** is opened, all user input parameters are transferred to it by clicking the **Send Setting to Batch Manager** button. Users can save the list of parameters in **Batch Manager** as a CSV file using the **Save Batch Set** button or load an existing batch set file using the **Load Batch Set** button. Double-clicking any event row in **Batch Manager** updates the input parameters in the user interface. Monte Carlo calculations can be initiated directly using the **Run Batch Set** button, and upon completion, a message saying **Batch calculation is completed** will appear. However, the current version does not support monitoring the status of ongoing runs. The **Generate MCNP Input** button creates MCNP input files for Monte Carlo simulations to be executed on external computing servers.
 
 #### How to Access the NCI dose tools
 - Non-Commercial Research Use
