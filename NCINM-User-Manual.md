@@ -1,3 +1,5 @@
+<img width="300" alt="image" src="https://user-images.githubusercontent.com/22055904/233450972-15856234-7bf7-4035-9e56-cdd239c9d07d.png">
+
 # NCINM2.0
 
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/8f3baacb-6cca-4472-aaa4-6c74824dfdcc" />
