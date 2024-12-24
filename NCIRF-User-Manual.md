@@ -77,7 +77,7 @@ Once all parameters are defined, Monte Carlo calculations are initiated when use
 
 *Note: During the Monte Carlo calculation, the user interface may appear frozen. However, once the calculations are complete, the interface will return to normal.*
 
-In test calculations using an iMac Pro with a 2.3 GHz 18-Core Intel Xeon W processor, the number of threads correlates with the calculation time as shown below.
+In test calculations using an iMac Pro with a 2.3 GHz 18-Core Intel Xeon W processor, the number of threads correlates with the calculation time as shown below. Detailed results of the sensitivity analysis are available at [Lee et al. BPEX 2023](https://pubmed.ncbi.nlm.nih.gov/37146592/).
 
 <img width="584" alt="image" src="https://user-images.githubusercontent.com/22055904/232160702-00357c79-9117-47eb-88e2-66eb68996189.png">
 
