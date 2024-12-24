@@ -23,45 +23,79 @@ The **Size-Specific** phantoms include 169 pediatric models (79 males and 90 fem
 
 ### X-ray beam data
 
-Next, users need to select x-ray beam characteristics. A series of x-ray energy spectra, combinations of the peak tube potential and half-value layer, can be selected from the list. Other parameters such as source-to-isocenter distance (SID) (cm), field width (cm) and field height (cm) at isocenter can be entered or adjusted using the up and down arrows right next to the text boxes. Changes in the size of the beam field will be automatically reflected on the phantom pictures. It is important to note that ***Source Isocenter Distance*** is not reflected on the phantom pictures due to the limitation of space. Lastly, Dose Area Product (Gy-cm2) needs to be entered, which will be used to convert Monte Carlo organ dose (absorbed dose per particle launched) to absolute doses.
+Next, users need to select x-ray beam characteristics. A series of x-ray energy spectra, combinations of the peak tube potential and half-value layer, can be selected from the list. Below is the full list of peak tube potentials and HVLs available in NCIRF3.0.
+
+|Peak tube potential (kVp)|Half value layer (Al mm)|
+|-------------------------|------------------------|
+|50|1.890|
+|50|2.800|
+|50|3.300|
+|50|3.750|
+|60|2.250|
+|60|3.420|
+|70|2.610|
+|70|4.050|
+|70|6.830|
+|80|3.010|
+|80|4.610|
+|80|5.570|
+|80|6.380|
+|80|7.700|
+|90|3.380|
+|90|5.180|
+|100|3.750|
+|100|5.710|
+|110|4.110|
+|110|6.180|
+|110|7.330|
+|110|8.230|
+|110|9.680|
+|120|4.530|
+|120|6.520|
+
+Additional parameters, such as the source-to-isocenter distance (SID) (cm), field width (cm), and field height (cm) at the isocenter, can be entered or adjusted using the up and down arrows next to the respective text boxes. Adjustments to the beam field size are automatically updated in the phantom images. However, it is important to note that the **Source-to-Isocenter Distance** is not visually represented in the phantom images due to space constraints. Finally, the Dose Area Product (Gy-cm²) must be entered, as it is required to convert the Monte Carlo organ dose (absorbed dose per particle launched) into absolute doses.
 
 <img width="273" alt="image" src="https://user-images.githubusercontent.com/22055904/232158863-b360d75f-2f02-429f-a98a-99d4a1eee51b.png">
 
 ### Beam geometry
 
-You need to enter two angles, Positioner Primary Angle (PPA) and Positioner Secondary Angle (PSA), which are corresponding to azimuthal and polar angles, respectively, in a polar coordinate. The two angles can be entered directly into the text boxes or adjusted using the up and down arrows next to the text boxes. The changes in both angles will be reflected in the phantom pictures in the top, front, and lateral views. You can also select a predefined beam direction from the dropdown menu. The definition of PPA and PSA follows [the National Electrical Manufacturers Association (NEMA) DICOM standard.](https://dicom.nema.org/medical/Dicom/2016b/output/chtml/part03/sect_C.8.7.5.html)
+Users must input two angles: the Positioner Primary Angle (PPA) and Positioner Secondary Angle (PSA), corresponding to the azimuthal and polar angles in a polar coordinate system. These angles can be entered directly into the text boxes or adjusted using the up and down arrows. Changes to the angles will be reflected in the phantom images displayed in the top, front, and lateral views. Alternatively, users can select a predefined beam direction from the dropdown menu. The definitions of PPA and PSA align with the [National Electrical Manufacturers Association (NEMA) DICOM standard](https://dicom.nema.org/medical/Dicom/2016b/output/chtml/part03/sect_C.8.7.5.html).
 
 <img width="523" alt="image" src="https://user-images.githubusercontent.com/22055904/232158731-584d5194-08fd-451b-97a7-460077ccc870.png">
 
 ### Phantom and beam geometry views
 
-Top, left lateral, and frontal views of the phantom with the selected age and gender are displayed. The iso-center and the width and height of the x-ray beam at iso-centers entered in the previous step are visually displayed on the phantom. You can locate the iso-centers on the top, lateral, and frontal views using mouse. The red dot represents the x-ray source location and the red arrow shows the direction of x-ray beam.
+The phantom is shown in top, left lateral, and frontal views based on the selected age and gender. The isocenter, as well as the width and height of the x-ray beam at the isocenter specified earlier, are visually displayed on the phantom. Users can adjust the isocenter's position on the top, lateral, and frontal views using the mouse. The red dot represents the x-ray source location, and the red arrow indicates the beam's direction. Additionally, users can specify the thickness (cm) of the patient bed, **Bed Thickness(cm)**, which will be explicitly incorporated into the Monte Carlo radiation transport calculations.
 
-<img width="924" alt="image" src="https://user-images.githubusercontent.com/22055904/232159181-7e655b8a-f97a-4c5f-8b4e-bdbcaa425be6.png">
+<img width="926" alt="image" src="https://github.com/user-attachments/assets/edf3f29d-1a6c-48e4-9783-bb7053c6f544" />
 
 ### Monte Carlo dose calculations
 
-You need to specify the number of ***Monte Carlo history***. You may want to adjust the history by checking the Monte Carlo statistical errors displayed next to the organ doses. From NCIRF version 2.0, multithreading can be used to increase the speed of calculations. You can specify the number of threads you would like to use for Monte Carlo simulations. The dropdown menu contains the number of threads from 1 to 18. The number of threads usually corresponds to the number of CPU cores in your computer. You may enter the number of threads beyond the number of CPU cores, but the performance may not be improved.
+Users must specify the number of **Monte Carlo histories** for the simulation. The history count can be adjusted by reviewing the Monte Carlo statistical errors displayed alongside the organ dose results. Starting from NCIRF version 2.0, multithreading is available to enhance calculation speed. Users can select the desired **Number of threads** for Monte Carlo simulations from a dropdown menu, offering options from 1 to 24. The selected number of threads typically corresponds to the number of CPU cores on the user's computer. While it is possible to choose a number of threads exceeding the available CPU cores, doing so may not improve performance.
 
-When all parameters are defined, Monte Carlo calculations will be performed in the background when you press the button, ***Calculate Organ Dose***. The GEANT4 input file will be generated and Monte Carlo radiation transport will be conducted in the background.
+Once all parameters are defined, Monte Carlo calculations are initiated when users click the **Calculate Dose** button. The MCNP input file is generated and converted into a Geant4-compatible format, after which the Monte Carlo radiation transport simulations are executed in the background.
 
-*Note: While Monte Carlo calculation is running, the user interface may look frozen but once Monte Carlo calculations are completed, the interface will come back to normal.*
+*Note: During the Monte Carlo calculation, the user interface may appear frozen. However, once the calculations are complete, the interface will return to normal.*
 
-<img width="596" alt="image" src="https://user-images.githubusercontent.com/22055904/232160605-6cbdc164-d726-40bb-9523-7c83a9ec68c0.png">
-
-In test calculations using iMac Pro 2.3 GHz 18-Core Intel Xeon W, the number of threads correlates with the calculation time as below.
+In test calculations using an iMac Pro with a 2.3 GHz 18-Core Intel Xeon W processor, the number of threads correlates with the calculation time as shown below.
 
 <img width="584" alt="image" src="https://user-images.githubusercontent.com/22055904/232160702-00357c79-9117-47eb-88e2-66eb68996189.png">
 
 ### Dose output
 
-Whenever Monte Carlo calculations are completed, the organ dose table on the right pane of the user interface will be refreshed with organ absorbed doses (mGy) with Monte Carlo errors (%) next to the organ doses. When any input parameters are changed, the organ dose table will be erased for the next Monte Carlo runs. Effective dose (mSv) is calculated based on the tissue weighting factors defined by the ICRP Publication 103.
+Once the Monte Carlo calculations are complete, the organ dose table on the right pane of the user interface will be updated with the organ absorbed doses (mGy) and Monte Carlo errors (%) next to each value. If any input parameters are changed, the organ dose table will be cleared in preparation for the next Monte Carlo run. The effective dose (mSv) is calculated using the tissue weighting factors defined in ICRP Publication 103.
 
 <img width="273" alt="image" src="https://user-images.githubusercontent.com/22055904/232164876-9b9abba8-fbcc-44c4-b78d-367c5ce3c30f.png">
 
+Starting from NCIRF version 2.0, the peak skin dose (PSD) is also calculated through Monte Carlo radiation transport. To improve accuracy, an image smoothing technique (referred to as "dose smoothing" in NCIRF dose calculation) is applied to minimize dosimetric errors in each voxel. As a general guideline, 10<sup>5</sup> histories are sufficient to achieve a stable PSD, although other organ doses may require more particle histories to reach stable results.
+
 ### Batch manager
 
-***Batch Manager*** is available to run multiple input files. You can open ***Batch Manager*** by clicking the ***Open Batch Manager*** button or sending the input parameters directly to ***Batch Manager*** by clicking ***Setting to Batch*** button, which will open ***Batch Manager*** automatically. The parameters defined in the user interface will be transferred to ***Batch Manager*** as shown below. The list of parameters in ***Batch Manager*** can be saved using ***Save Batch Set*** button and ***Batch Manager*** can load an existing batch set file using ***Load Batch Set*** button. When you double click each patient row on ***Batch Manager***, the input parameters will be reflected in the user interface. You can start Monte Carlo calculations using the ***Run Batch Set*** button and when the batch calculations are completed, a message ***Batch calculation is completed*** will pop up. Due to some technical difficulties, it is not possible to check the status of runs in the current version.
+**Batch Manager** is available to automatically run multiple input files. There are two versions of **Batch Manager** available from NCIRF version 3.0 for **Reference size** phantoms and **Size-specific** phantoms. **Batch Manager** corresponding to the phantom libraries selected from **Reference size** or **Size-specific** tabs will be popped up. Depending on the phantom library currently selected, it is reflected to the button: **Batch Manager - Reference size** or **Batch Manager - Size-specific**. Different **Batch Manager** will be opened when those buttons are clicked. Once **Batch Manager** is opened, all user input parameters are transferred to **Batch Manager** when **Send setting to Batch Manager** button is clicked.
+
+<img width="1100" alt="image" src="https://github.com/user-attachments/assets/5760a0ca-78fb-4f67-868c-14670d74fb57" />
+
+The list of parameters in ***Batch Manager*** can be saved using ***Save Batch Set*** button and ***Batch Manager*** can load an existing batch set file using ***Load Batch Set*** button. When you double click each patient row on ***Batch Manager***, the input parameters will be reflected in the user interface. You can start Monte Carlo calculations using the ***Run Batch Set*** button and when the batch calculations are completed, a message ***Batch calculation is completed*** will pop up. Due to some technical difficulties, it is not possible to check the status of runs in the current version.
 
 <img width="1000" alt="image" src="https://user-images.githubusercontent.com/22055904/236650075-37e88aa8-230e-4567-b649-82a0e46f9e40.png">
 
