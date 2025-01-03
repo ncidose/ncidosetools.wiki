@@ -5,4 +5,4 @@ Manuals for the NCI Dose Tools. The NCI dose team is currently updating the manu
 - [NCICT](https://github.com/ncidosimetry/ncidoseforum/wiki/NCICT-User-Manual)
 - [NCINM](https://github.com/ncidosimetry/ncidoseforum/wiki/NCINM-User-Manual)
 - [NCIRF](https://github.com/ncidosimetry/ncidoseforum/wiki/NCIRF-User-Manual)
-- [PHANTOM](https://github.com/ncidosimetry/ncidoseforum/wiki/PHANTOMS-User-Manual)
+- [PHANTOM](https://github.com/ncidosimetry/ncidoseforum/wiki/PHANTOM-User-Manual)
