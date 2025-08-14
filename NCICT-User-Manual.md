@@ -79,7 +79,7 @@ Patient ID | Scan Start | Scan End | Phantom Group | Height | Weight | kVp | TCM
 - CTDI phantom: 1-16 cm CTDI phantom, 2-32 cm CTDI phantom
 - CTDI<sub>vol</sub>: volumetric CTDIw
 
-If users select Phantom Group 5 (fetus) or 6 (pregnant women), the height should be set to 164 (the reference height for an adult female), and the weight should correspond to the gestational age (8, 10, 15, 20, 25, 30, 35, 38 weeks). For example, if users intend to compute the organ doses for a 35-week fetus or a pregnant woman at 20 weeks of pregnancy, they would use the following information: for the fetus, the phantom group is 5, height is 146, and weight is 35; for the pregnant woman, the phantom group is 6, height is 164, and weight is 20.
+If users select Phantom Group 5 (fetus) or 6 (pregnant women), the height should be set to 164 (the reference height for an adult female), and the weight should correspond to the gestational age (8, 10, 15, 20, 25, 30, 35, 38 weeks). For example, if users intend to compute the organ doses for a 35-week fetus or a pregnant woman at 20 weeks of pregnancy, they would use the following information: for the fetus, the phantom group is 5, height is 164, and weight is 35; for the pregnant woman, the phantom group is 6, height is 164, and weight is 20.
 
 By clicking **Read Batch Input** under the **Batch Run** menu, NCICT will import the input file and export the output organ doses. Batch Calculation is applicable when users have their own CTDI<sub>vol</sub>.
 
