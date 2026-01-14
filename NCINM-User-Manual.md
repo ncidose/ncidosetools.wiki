@@ -1,5 +1,5 @@
 # NCINM 2.0
-_NCI Dosimetry System for Nuclear Medicine_
+**_NCI Dosimetry System for Nuclear Medicine_**
 
 ![NCINM overview](https://github.com/user-attachments/assets/8f3baacb-6cca-4472-aaa4-6c74824dfdcc)
 
