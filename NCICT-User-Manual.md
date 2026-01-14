@@ -1,4 +1,5 @@
-# NCICT 3.0 — NCI Dosimetry System for Computed Tomography
+# NCICT 3.0
+**_NCI Dosimetry System for Computed Tomography_**
 
 ![NCICT overview](https://github.com/user-attachments/assets/cc703512-17b8-49f8-92a2-9caa71083e3c)
 
