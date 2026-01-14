@@ -1,4 +1,4 @@
-# NCINM 2.0
+# NCINM 2.0  
 **_NCI Dosimetry System for Nuclear Medicine_**
 
 ![NCINM overview](https://github.com/user-attachments/assets/8f3baacb-6cca-4472-aaa4-6c74824dfdcc)
@@ -8,17 +8,17 @@
 ## Introduction
 
 The **National Cancer Institute Dosimetry System for Nuclear Medicine (NCINM)** is a
-**reference-grade internal dosimetry system** developed at the National Cancer Institute
-(NCI) to estimate organ absorbed doses and effective dose for populations undergoing
-nuclear medicine procedures.
+**reference-grade internal dosimetry system** developed by the National Cancer Institute
+(NCI) for estimating organ absorbed doses and effective dose associated with nuclear
+medicine procedures.
 
 NCINM is based on an extensive library of **S values** (absorbed dose per unit
 administered activity), pre-calculated using **Monte Carlo radiation transport
 simulations** for up to **70 source regions** and **60 target regions** across multiple
-**computational human phantom models**. The system supports **population-based dose
-evaluation, benchmarking, and regulatory-facing analyses**.
+**computational human phantom models**. The system supports
+**population-based dose evaluation, benchmarking, and regulatory-facing analyses**.
 
-Organ dose calculations use the following inputs:
+Organ dose calculations are performed using the following inputs:
 - Patient characteristics  
 - Radionuclide or radiopharmaceutical  
 - Administered activity  
@@ -47,17 +47,17 @@ Organ dose calculations use the following inputs:
 
 Users first select the phantom library used for dose calculations.
 
-In **NCINM 2.0**, two libraries are available:
+In **NCINM 2.0**, two phantom libraries are available:
 - **UF/NCI reference-size phantoms**
 - **ICRP reference voxel phantoms**
 
-For both libraries, available **reference age groups** are:
+For both libraries, the following **reference age groups** are available:
 - Newborn  
 - 1, 5, 10, or 15 years  
 - Adult (assumed ≥20 years)
 
-If patient age falls between reference groups, users may interpolate doses or select
-the nearest reference age.
+If a patient’s age falls between reference groups, users may interpolate organ doses
+or select the nearest reference age group.
 
 <details>
 <summary><em>View phantom library and age selection</em></summary>
@@ -71,13 +71,13 @@ the nearest reference age.
 
 ## 2. Radionuclides and Radiopharmaceuticals
 
-Two selection paths are supported.
+Two calculation pathways are supported.
 
 ### Radionuclide-based calculation
 
 When biokinetic data are available, users may select the radionuclide under the
 **Radionuclide** tab. Approximately **300 radionuclides** commonly used in nuclear
-medicine are included.
+medicine procedures are included.
 
 <details>
 <summary><em>View radionuclide selection</em></summary>
@@ -103,10 +103,12 @@ When biokinetic data are unavailable, users may select a compound under the
 ## 3. Administered Activity
 
 Users enter the administered activity in **MBq or mCi**
-(default value: **3700 MBq**). Values are automatically converted between units.
+(default value: **3700 MBq**). Values entered in either unit are automatically
+converted to the other.
 
-- For **Radiopharmaceutical** calculations, organ doses are computed immediately.  
-- For **Radionuclide** calculations, biokinetic data must also be provided.
+- For **Radiopharmaceutical-based** calculations, organ doses are computed
+  immediately after activity entry.  
+- For **Radionuclide-based** calculations, biokinetic data must also be provided.
 
 <details>
 <summary><em>View administered activity input</em></summary>
@@ -119,13 +121,16 @@ Users enter the administered activity in **MBq or mCi**
 
 ## 4. Biokinetic Data
 
-For radionuclide-based calculations, users enter biokinetic data for source regions.
+For radionuclide-based calculations, users enter biokinetic data for the source
+regions.
 
-- Entering **residence time (h)** automatically computes **cumulated activity (MBq·s)**  
+- Entering **residence time (h)** automatically computes
+  **cumulated activity (MBq·s)**  
 - Entering cumulated activity computes residence time  
 - Radiopharmaceutical-based calculations populate residence times automatically  
 
-Users may export S values for independent calculations using **Export S Values**.
+Users may export S values for independent dose calculations using
+**Export S Values**, which generates a CSV file.
 
 <details>
 <summary><em>View biokinetic data entry</em></summary>
@@ -144,7 +149,8 @@ The **OUTPUT PANEL** reports:
 - Absorbed dose  
 - Absorbed dose per administered activity (mGy/MBq)  
 
-Absorbed doses are automatically copied to the clipboard and may be copied in bulk.
+Absorbed doses are automatically copied to the clipboard and may be copied in bulk
+for external use.
 
 <details>
 <summary><em>View dose output panel</em></summary>
@@ -157,8 +163,8 @@ Absorbed doses are automatically copied to the clipboard and may be copied in bu
 
 ## Initialize Parameters
 
-Selecting **Initialize Parameters** resets administered activity, residence times,
-and organ doses to zero.
+Selecting **Initialize Parameters** resets the administered activity, residence
+times, and organ doses to zero.
 
 ---
 
