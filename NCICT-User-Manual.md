@@ -1,4 +1,4 @@
-# NCICT 3.0
+# NCICT 3.0  
 **_NCI Dosimetry System for Computed Tomography_**
 
 ![NCICT overview](https://github.com/user-attachments/assets/cc703512-17b8-49f8-92a2-9caa71083e3c)
@@ -8,23 +8,24 @@
 ## Introduction
 
 The **National Cancer Institute Dosimetry System for Computed Tomography (NCICT)** is a
-**reference-grade radiation dose estimation system** developed at the National Cancer
-Institute (NCI) to estimate organ absorbed doses and effective dose for populations
-undergoing CT examinations.
+**reference-grade radiation dose estimation system** developed by the National Cancer
+Institute (NCI) for estimating organ absorbed doses and effective dose associated with
+computed tomography (CT) examinations.
 
 NCICT is based on pre-calculated organ dose conversion coefficients derived from
 **Monte Carlo radiation transport simulations**, multiple **computational human phantom
-models**, and a **reference CT scanner framework**. The system is designed for
+models**, and a **reference CT scanner framework**. The system supports
 **population-based dose evaluation, benchmarking, and regulatory-facing analyses**,
 rather than patient-specific clinical decision support.
 
-Organ dose calculations follow four sequential steps:
+Organ dose calculations are performed through four sequential steps:
 1. Patient characteristics  
 2. Scanner parameters  
 3. Scan coverage definition  
 4. Organ and effective dose output  
 
-A **Batch Calculation mode** supports automated dose reconstruction for large datasets.
+A **Batch Calculation mode** is provided to support automated dose reconstruction for
+large datasets.
 
 > **Intended use**  
 > NCICT is intended for reference dose estimation and comparative analyses.  
@@ -46,7 +47,8 @@ A **Batch Calculation mode** supports automated dose reconstruction for large da
 
 ## 1. Patient Characteristics
 
-NCICT supports two approaches depending on data availability.
+NCICT supports two approaches for defining patient characteristics, depending on the
+availability of body size information.
 
 ### Age-based selection
 
@@ -56,10 +58,11 @@ When detailed body size information is unavailable, users may select one of the
 - 1, 5, 10, or 15 years  
 - Adult (assumed ≥20 years)
 
-Reference height and weight are automatically assigned and are not editable.
+Reference height and weight corresponding to the selected age group are assigned
+automatically and are not user-editable.
 
-If the patient age falls between groups, users may interpolate organ doses or select
-the nearest reference age.
+If a patient’s age falls between reference groups, users may interpolate organ doses
+or select the nearest reference age group.
 
 <details>
 <summary><em>View age-based selection example</em></summary>
@@ -71,9 +74,10 @@ the nearest reference age.
 ### Height- and weight-based selection
 
 When patient height and weight are available, users may directly specify body size
-within pediatric or adult phantom libraries.
+within the pediatric or adult phantom libraries.
 
-This approach maps patient size to the closest matching body-size–dependent phantom.
+This approach maps the patient’s body size to the closest matching
+body size–dependent phantom.
 
 <details>
 <summary><em>View height–weight selection example</em></summary>
@@ -84,8 +88,8 @@ This approach maps patient size to the closest matching body-size–dependent ph
 
 ### Pregnant patients and fetal dose
 
-Separate tabs support fetal and maternal organ dose calculations for eight
-gestational ages.
+Separate tabs are provided to support fetal and maternal organ dose calculations for
+eight gestational ages.
 
 <details>
 <summary><em>View pregnancy tabs</em></summary>
@@ -99,7 +103,7 @@ gestational ages.
 
 ## 2. Scanner Parameters
 
-Two scenarios are supported.
+Two scanner parameter scenarios are supported.
 
 ### CTDI<sub>vol</sub> available
 
@@ -114,8 +118,8 @@ Users enter CTDI<sub>vol</sub>, CTDI phantom type, and tube potential (kVp).
 
 ### CTDI<sub>vol</sub> unavailable (reconstruction)
 
-CTDI<sub>vol</sub> may be reconstructed using scanner model, kVp, mAs, pitch, and
-collimation.
+When CTDI<sub>vol</sub> is not available, it may be reconstructed using scanner model,
+tube potential (kVp), mAs, pitch, and collimation.
 
 <details>
 <summary><em>View CTDI<sub>vol</sub> reconstruction example</em></summary>
@@ -126,8 +130,8 @@ collimation.
 
 ### Tube current modulation (TCM)
 
-A vendor-neutral generic TCM model may be applied. Average CTDI<sub>vol</sub> is
-computed automatically.
+A vendor-neutral, generic tube current modulation (TCM) model may be applied.
+Average CTDI<sub>vol</sub> is computed automatically.
 
 <details>
 <summary><em>View TCM settings</em></summary>
@@ -140,8 +144,8 @@ computed automatically.
 
 ## 3. Scan Range Definition
 
-Scan coverage may be defined interactively, numerically, or via predefined NIH
-protocols (e.g., head, chest, abdomen).
+Scan coverage may be defined interactively, numerically, or by selecting predefined
+NIH clinical protocols (e.g., head, chest, abdomen).
 
 <details>
 <summary><em>View scan range definition</em></summary>
@@ -154,9 +158,9 @@ protocols (e.g., head, chest, abdomen).
 
 ## 4. Dose Output
 
-NCICT reports organ absorbed doses (mGy) and effective dose (mSv).  
-Results are suitable for **comparative and population-level analyses**, not individual
-risk estimation.
+NCICT reports organ absorbed doses (mGy) and effective dose (mSv).
+Results are appropriate for **comparative and population-level analyses**, rather
+than individual risk estimation.
 
 <details>
 <summary><em>View dose output table</em></summary>
@@ -169,8 +173,8 @@ risk estimation.
 
 ## Batch Calculation Mode
 
-Batch mode supports automated dose calculation from CSV input files when CTDI<sub>vol</sub>
-is available.
+Batch mode supports automated dose calculation using CSV-formatted input files when
+CTDI<sub>vol</sub> is available.
 
 ---
 
@@ -178,7 +182,8 @@ is available.
 
 ### Non-Commercial Research Use
 
-Available at no charge under an approved **Software Transfer Agreement (STA)**.
+NCICT is available at no charge under an approved
+**Software Transfer Agreement (STA)**.
 
 **Contact:**  
 Dr. Choonsik Lee  
@@ -186,7 +191,8 @@ choonsik.lee@nih.gov
 
 ### Commercial Use
 
-Commercial use requires licensing through the **NCI Technology Transfer Center**.
+Commercial use requires licensing through the
+**NCI Technology Transfer Center**.
 
 **Contact:**  
 Dr. Kevin Chang  
