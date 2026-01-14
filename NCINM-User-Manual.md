@@ -1,56 +1,129 @@
-<img width="300" alt="image" src="https://user-images.githubusercontent.com/22055904/233450972-15856234-7bf7-4035-9e56-cdd239c9d07d.png">
+# NCINM 2.0 — NCI Dosimetry System for Nuclear Medicine
 
-# NCINM2.0
-
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/8f3baacb-6cca-4472-aaa4-6c74824dfdcc" />
+![NCINM overview](https://github.com/user-attachments/assets/8f3baacb-6cca-4472-aaa4-6c74824dfdcc)
 
 ## Introduction
 
-The National Cancer Institute Dosimetry System for Nuclear Medicine (NCINM) is a software application designed to estimate organ and effective doses for patients undergoing nuclear medicine procedures. The program relies on an extensive library of S values, which represent organ absorbed dose per administered activity, calculated using Monte Carlo radiation transport techniques for up to 70 source and 60 target regions within a series of computational human phantoms. Organ doses can be calculated based on user inputs, including patient characteristics, radionuclide or radiopharmaceuticals, administered activity, and biokinetic data.
+The **National Cancer Institute Dosimetry System for Nuclear Medicine (NCINM)** is a **reference-grade internal dosimetry system** developed at the National Cancer Institute (NCI) to estimate organ absorbed doses and effective dose for populations undergoing nuclear medicine procedures.
 
-## Calculation steps
+NCINM is based on an extensive library of **S values** (absorbed dose per unit administered activity), pre-calculated using **Monte Carlo radiation transport simulations** for up to **70 source regions** and **60 target regions** across multiple **computational human phantom models**. The system supports population-based dose evaluation, benchmarking, and research or regulatory-facing analyses.
 
-### Patient characteristics
+Organ doses are calculated using user-specified inputs, including:
+- Patient characteristics  
+- Radionuclide or radiopharmaceutical  
+- Administered activity  
+- Biokinetic data  
 
-Users need to select the phantom library to use for dose calculations. In the latest version, NCINM2.0, two phantom libraries are available: the UF/NCI reference size phantoms and the ICRP reference voxel phantoms. For both phantom libraries, users can select the patient’s age from five age groups: newborn, 1, 5, 10, 15 years old, and adult (generally assumed to be over 20 years). For patients with an age between these groups, users can either interpolate organ doses from younger and older phantoms (e.g., interpolate organ doses from 5-year and 10-year phantoms for a 7-year-old patient) or select the phantom with the age closest to the patient’s age (e.g., select the 5-year phantom for a 6-year-old patient). Once a phantom is selected, its frontal view will be displayed.
+> **Intended use**  
+> NCINM is intended for reference internal dose estimation and comparative analyses.  
+> It is **not intended** for patient-specific clinical decision making or real-time individualized dosimetry.
 
-<img width="268" alt="image" src="https://user-images.githubusercontent.com/22055904/232151547-a50fdc49-c572-4b78-8726-11cac8ee4804.png">
-<img width="272" alt="image" src="https://user-images.githubusercontent.com/22055904/232151493-3681a4f5-833d-436c-8d03-e1c00f8c8bd0.png">
+---
 
-### Radionuclides/radiopharmaceuticals
+## Calculation Steps
 
-When biokinetic data is available for the radiopharmaceutical of interest, users can select the radionuclide from the list after choosing the **Radionuclide** tab. Approximately 300 radionuclides commonly used in nuclear medicine procedures are available.
+### 1. Patient Characteristics
 
-<img width="269" alt="image" src="https://user-images.githubusercontent.com/22055904/232152579-8e9931d9-315a-4b9b-880b-311ccd9ebf05.png">
+Users must first select the phantom library to be used for dose calculations.  
+In **NCINM 2.0**, two phantom libraries are available:
+- **UF/NCI reference-size phantoms**  
+- **ICRP reference voxel phantoms**
 
-When the biokinetic data for the radiopharmaceutical of interest is unknown, users can select the radiopharmaceutical from the list after choosing the **Radiopharmaceutical** tab.
+For both libraries, users may select one of the following **reference age groups**:
+- Newborn  
+- 1 year  
+- 5 years  
+- 10 years  
+- 15 years  
+- Adult (assumed ≥20 years)
 
-<img width="266" alt="image" src="https://user-images.githubusercontent.com/22055904/232152626-2fb10460-bc75-4fd6-9a27-6f7c5265a4c9.png">
+If a patient’s age falls between these groups, users may:
+1. Interpolate organ doses between the nearest younger and older phantoms (e.g., interpolate between 5- and 10-year phantoms for a 7-year-old), or  
+2. Select the nearest reference age group.
 
-### Administered activity
+Once selected, the corresponding phantom frontal view is displayed.
 
-Users need to input the administered activity in MBq or mCi (with a default value of 3700 MBq prefilled). The value entered in either unit will be automatically converted to the other. When the **Radiopharmaceutical** tab is selected, organ doses will be calculated once the administered activity is entered. If the **Radionuclide** tab is selected, users must enter biokinetic data to calculate organ doses.
+![UF/NCI phantom selection](https://user-images.githubusercontent.com/22055904/232151547-a50fdc49-c572-4b78-8726-11cac8ee4804.png)
+![ICRP phantom selection](https://user-images.githubusercontent.com/22055904/232151493-3681a4f5-833d-436c-8d03-e1c00f8c8bd0.png)
 
-<img width="258" alt="image" src="https://user-images.githubusercontent.com/22055904/232154658-6bb2bda9-b294-4ced-996e-c890bbdbf490.png">
+---
 
-### Biokinetic data
+### 2. Radionuclides and Radiopharmaceuticals
 
-If the **Radionuclide** tab is selected, users need to manually enter the biokinetic data for the source regions. When the residence time (h) (or time-integrated activity coefficient, TIAC) is entered, the cumulated activity (MBq-s) will be automatically calculated based on the administered activity entered in the previous step. If the cumulated activity is entered, the residence time will be automatically calculated. If the **Radiopharmaceutical** tab was selected in the previous step, the residence time column will be automatically populated. If users wish to export S values for their own organ dose calculations, they can click the **Export S Values** button to save the S values for the selected source regions and age in a CSV file.
+When biokinetic data are available for the compound of interest, users may select the radionuclide under the **Radionuclide** tab. Approximately **300 radionuclides** commonly used in nuclear medicine procedures are included.
 
-<img width="381" alt="image" src="https://user-images.githubusercontent.com/22055904/232153721-46d4602f-3b16-42d4-895e-e1eeced6ebea.png">
+![Radionuclide selection](https://user-images.githubusercontent.com/22055904/232152579-8e9931d9-315a-4b9b-880b-311ccd9ebf05.png)
 
-### Dose output
+If biokinetic data are unavailable, users may instead select a compound under the **Radiopharmaceutical** tab, which uses predefined biokinetic models.
 
-The **OUTPUT PANEL** displays the list of target regions, organ mass (g), absorbed dose, and dose per administered activity (mGy/MBq) (also known as the absorbed dose coefficient). Whenever organ doses are updated, the organ absorbed dose is automatically copied to the clipboard. Users can also copy and paste the entire **OUTPUT PANEL** by dragging the mouse.
+![Radiopharmaceutical selection](https://user-images.githubusercontent.com/22055904/232152626-2fb10460-bc75-4fd6-9a27-6f7c5265a4c9.png)
 
-<img width="491" alt="image" src="https://user-images.githubusercontent.com/22055904/232156206-bd14c0d4-d756-4db8-aac8-2739e9e75b9e.png">
+---
 
-### Initialize parameters
+### 3. Administered Activity
 
-When users click the **Initialize Parameters** button, the administered activity, residence time, and organ doses will be set to zero.
+Users must enter the administered activity in **MBq or mCi** (default: 3700 MBq).  
+Values entered in one unit are automatically converted to the other.
 
-#### How to Access the NCI dose tools
-- Non-Commercial Research Use
-There is no charge to use these resources for non-commercial research purposes. Please click [Software Transfer Agreement form](https://dceg.cancer.gov/tools/radiation-dosimetry-tools/ncidose-software-transfer-agreement.pdf), fill out the form in your web browser*, save it to your computer, then obtain the signatures and submit it to [Dr. Choonsik Lee](mailto:choonsik.lee@nih.gov).
-- Commercial Use
-Contact [Dr. Kevin Chang](mailto:changke@mail.nih.gov) of the NCI Technology Transfer Center to discuss accessing the free trial version and the licensing process for commercial use.
+- When the **Radiopharmaceutical** tab is selected, organ doses are calculated immediately after activity entry.  
+- When the **Radionuclide** tab is selected, biokinetic data must also be provided.
+
+![Administered activity input](https://user-images.githubusercontent.com/22055904/232154658-6bb2bda9-b294-4ced-996e-c890bbdbf490.png)
+
+---
+
+### 4. Biokinetic Data
+
+If the **Radionuclide** tab is selected, users must manually enter biokinetic data for the source regions.
+
+- Entry of **residence time (h)** (time-integrated activity coefficient, TIAC) automatically computes the **cumulated activity (MBq·s)** based on the administered activity.  
+- Conversely, entering cumulated activity will automatically calculate residence time.  
+- If the **Radiopharmaceutical** tab was selected, residence times are populated automatically.
+
+Users may export S values for independent dose calculations by selecting **Export S Values**, which generates a CSV file for the selected source regions and age group.
+
+![Biokinetic data entry](https://user-images.githubusercontent.com/22055904/232153721-46d4602f-3b16-42d4-895e-e1eeced6ebea.png)
+
+---
+
+### 5. Dose Output
+
+The **OUTPUT PANEL** displays:
+- Target regions  
+- Organ mass (g)  
+- Absorbed dose  
+- Absorbed dose per administered activity (mGy/MBq)  
+
+Whenever organ doses are updated, absorbed doses are automatically copied to the clipboard. The entire output panel may also be copied by mouse selection.
+
+![Dose output panel](https://user-images.githubusercontent.com/22055904/232156206-bd14c0d4-d756-4db8-aac8-2739e9e75b9e.png)
+
+---
+
+### Initialize Parameters
+
+Selecting **Initialize Parameters** resets administered activity, residence times, and organ doses to zero.
+
+---
+
+## Access to NCI Dose Tools
+
+### Non-Commercial Research Use
+
+NCINM is available at no charge for non-commercial research use under an approved **Software Transfer Agreement (STA)**.
+
+1. Complete the STA form  
+   https://dceg.cancer.gov/tools/radiation-dosimetry-tools/ncidose-software-transfer-agreement.pdf  
+2. Obtain required signatures  
+3. Submit the completed form to:  
+
+**Dr. Choonsik Lee**  
+choonsik.lee@nih.gov
+
+### Commercial Use
+
+Commercial use requires a licensing agreement through the **NCI Technology Transfer Center**.
+
+For evaluation or licensing inquiries, contact:  
+**Dr. Kevin Chang**  
+changke@mail.nih.gov
