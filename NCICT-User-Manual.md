@@ -175,38 +175,3 @@ than individual risk estimation.
 
 Batch mode supports automated dose calculation using CSV-formatted input files when
 CTDI<sub>vol</sub> is available.
-
----
-
-## Non-Commercial Research Use
-
-NCI dose tools are available **at no cost** for non-commercial research use
-under an approved **Software Transfer Agreement (STA)**.
-
-**To request access:**
-1. Complete the [STA form](https://dceg.cancer.gov/tools/radiation-dosimetry-tools/ncidose-software-transfer-agreement.pdf)  
-2. Obtain required signatures  
-3. Submit the completed form to:
-
-**Dr. Choonsik Lee**  
-choonsik.lee@nih.gov  
-Scientific Director and Lead Architect
-
----
-
-## Commercial Use
-
-Commercial use of NCI dose tools requires a licensing agreement through the
-**NCI Technology Transfer Center**.
-
-Vendors may request:
-- Evaluation access  
-- Commercial runtime licensing  
-- API integration licensing  
-
-**To initiate the process, contact:**
-
-**Dr. Kevin Chang**  
-kevin.chang@nih.gov  
-Licensing and Technology Transfer Officer  
-NCI Technology Transfer Center
