@@ -1,8 +1,6 @@
 # NCICT 3.0  
 **_NCI Dosimetry System for Computed Tomography_**
 
-![NCICT overview](https://github.com/user-attachments/assets/cc703512-17b8-49f8-92a2-9caa71083e3c)
-
 ---
 
 ## Introduction
@@ -15,33 +13,16 @@ computed tomography (CT) examinations.
 NCICT is based on pre-calculated organ dose conversion coefficients derived from
 **Monte Carlo radiation transport simulations**, multiple **computational human phantom
 models**, and a **reference CT scanner framework**. The system supports
-**population-based dose evaluation, benchmarking, and regulatory-facing analyses**,
-rather than patient-specific clinical decision support.
+**patient-specific dose calculations, population-based dose evaluation, and benchmarking**. The program is not intended for clinical decision support.
 
 Organ dose calculations are performed through four sequential steps:
-1. Patient characteristics  
-2. Scanner parameters  
-3. Scan coverage definition  
-4. Organ and effective dose output  
+> 1. Patient characteristics  
+> 2. Scanner parameters  
+> 3. Scan coverage definition  
+> 4. Organ and effective dose output  
 
 A **Batch Calculation mode** is provided to support automated dose reconstruction for
 large datasets.
-
-> **Intended use**  
-> NCICT is intended for reference dose estimation and comparative analyses.  
-> It is **not intended** for real-time clinical dose calculation, site-specific
-> customization, or individualized clinical decision making.
-
----
-
-## Calculation Workflow (Overview)
-
-| Step | Description |
-|---|---|
-| 1 | Define patient age or body size |
-| 2 | Specify scanner output (CTDI<sub>vol</sub> or reconstruction parameters) |
-| 3 | Define scan coverage |
-| 4 | Review organ and effective dose output |
 
 ---
 
@@ -64,12 +45,7 @@ automatically and are not user-editable.
 If a patient’s age falls between reference groups, users may interpolate organ doses
 or select the nearest reference age group.
 
-<details>
-<summary><em>View age-based selection example</em></summary>
-
-![Age-based selection](https://user-images.githubusercontent.com/22055904/231934917-c8e44ac5-617c-40ea-ae5d-dd0494b1037f.png)
-
-</details>
+<img width="277" height="249" alt="image" src="https://github.com/user-attachments/assets/f7be8374-cb80-443f-bf39-9772238a04a0" />
 
 ### Height- and weight-based selection
 
@@ -79,25 +55,15 @@ within the pediatric or adult phantom libraries.
 This approach maps the patient’s body size to the closest matching
 body size–dependent phantom.
 
-<details>
-<summary><em>View height–weight selection example</em></summary>
-
-![Height–weight selection](https://user-images.githubusercontent.com/22055904/231935316-6a20afdb-0ac0-4b6a-b2ee-9607368eed13.png)
-
-</details>
+<img width="274" height="250" alt="image" src="https://github.com/user-attachments/assets/1b6c04f6-0f4e-451b-b152-c8ec73e17258" />
 
 ### Pregnant patients and fetal dose
 
 Separate tabs are provided to support fetal and maternal organ dose calculations for
-eight gestational ages.
+eight gestational ages. Maternal abdominal perimeter (cm) also can be used to select a phantom.
 
-<details>
-<summary><em>View pregnancy tabs</em></summary>
-
-![Fetus tab](https://user-images.githubusercontent.com/22055904/231935412-01429f86-601c-4557-a668-a25ba65692c7.png)
-![Mother tab](https://user-images.githubusercontent.com/22055904/231935843-4466fb65-17d8-4274-8777-1cc31a716478.png)
-
-</details>
+<img width="277" height="253" alt="image" src="https://github.com/user-attachments/assets/5f7c51d5-c946-4c16-8765-e9c16a5696da" />
+<img width="279" height="253" alt="image" src="https://github.com/user-attachments/assets/824fece3-693b-46cc-aadf-5e3ac2676220" />
 
 ---
 
@@ -109,24 +75,14 @@ Two scanner parameter scenarios are supported.
 
 Users enter CTDI<sub>vol</sub>, CTDI phantom type, and tube potential (kVp).
 
-<details>
-<summary><em>View CTDI<sub>vol</sub> input example</em></summary>
+<img width="277" height="320" alt="image" src="https://github.com/user-attachments/assets/b1ba19aa-91ec-4f2e-a4c1-4fa4b0ed5776" />
 
-![CTDIvol known](https://user-images.githubusercontent.com/22055904/231936362-233abaab-d3ee-41d7-9e09-fa9342ffb2ae.png)
-
-</details>
-
-### CTDI<sub>vol</sub> unavailable (reconstruction)
+### CTDI<sub>vol</sub> unavailable
 
 When CTDI<sub>vol</sub> is not available, it may be reconstructed using scanner model,
 tube potential (kVp), mAs, pitch, and collimation.
 
-<details>
-<summary><em>View CTDI<sub>vol</sub> reconstruction example</em></summary>
-
-![CTDIvol reconstruction](https://user-images.githubusercontent.com/22055904/231936637-383d9c83-d599-4c38-93d5-446f96136165.png)
-
-</details>
+<img width="277" height="324" alt="image" src="https://github.com/user-attachments/assets/dac620ee-7c74-4d44-9d08-4ea533e87a37" />
 
 ### Tube current modulation (TCM)
 
