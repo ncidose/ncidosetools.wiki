@@ -48,17 +48,19 @@ Recommended citation for DICOMRT files: [Griffin 2019](https://pubmed.ncbi.nlm.n
 
 ## Master Table
 
-The file **`#mastertable_ref_XXXXXXXX.xlsx`** contains anatomical and material data
+The file **_mastertable_ref&size.xlsx** contains anatomical and material data
 required for Monte Carlo radiation transport simulations. The file includes the
 following tabs:
+
+- **about**
+  Contents of this master table
 
 - **summary_arm**  
   Organ voxel tags, organ names, and material card identifiers for UF/NCI phantoms
   with arms attached
 
-- **summary_noarm**  
-  Organ voxel tags, organ names, and material card identifiers for UF/NCI phantoms
-  with arms removed
+- **density_reference**  
+  Organ and tissue density for the reference size phantoms
 
 - **material**  
   Material identifiers, material types, elemental compositions, and mass fractions
