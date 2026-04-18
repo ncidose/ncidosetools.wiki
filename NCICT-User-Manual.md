@@ -12,12 +12,10 @@ NCICT is based on pre-calculated organ dose conversion coefficients derived from
 
 Organ dose calculations are performed through four sequential steps:
 > 1. Patient characteristics definition
-> 2. Scan parameters
+> 2. Scanner parameters
 > 3. Scan coverage definition
 > 4. Organ and effective dose output
-
-A **Batch Calculation mode** is provided to support automated dose reconstruction for
-large datasets.
+> 5. Batch Calculation mode
 
 ---
 
@@ -51,19 +49,17 @@ As an alternative and more intuitive way, users can click "Phantom Height Weight
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/8924a3a4-a45f-463e-b3a1-e98008e2fcd7" />
 
-
 ### 1.3. Fetus models
 
-When fetal organ doses are of interest, users can select "Fetus" tab and fetal age ranging from 8 to 38 weeks. Since fetal age may not be proportional to the maternal diameter in pregnant patients, the maximum maternal abdominal diameter (cm) is also displayed next to the fetal age for users to select better matching pregnant women phantoms when diameter is available.
+When fetal organ doses are of interest, users can select "Fetus" tab and fetal age ranging from 8 to 38 weeks. Since fetal age may not be proportional to the maternal abdominal diameter in pregnant patients, the maximum **maternal** abdominal diameter (cm) is also displayed next to the fetal age for users to select better matching pregnant women phantoms when diameter is available.
 
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/88de4ea8-84b2-4d8d-b101-69a07fd38b74" />
 
 ### 1.4. Pregnant women phantoms
 
-Separate tabs are provided to support fetal and maternal organ dose calculations for
-eight gestational ages. Maternal abdominal perimeter (cm) also can be used to select a phantom.
+When pregnant women's organ doses are of interest, fetal age (or maternal abdominal diameter) can be selected from "Mother" tab.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/95ee9510-11fc-4d7a-9fe0-5c86580fa66b" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/1e973b2d-da1d-4d0e-9995-9ff9b22bd0b0" />
 
 ---
 
@@ -71,63 +67,96 @@ eight gestational ages. Maternal abdominal perimeter (cm) also can be used to se
 
 Two scanner parameter scenarios are supported.
 
-### CTDI<sub>vol</sub> available
+### 2.1. Custom CTDI<sub>vol</sub> unavailable (e.g., dose reconstruction for clinical or epidemiological studies)
 
-Users enter CTDI<sub>vol</sub>, CTDI phantom type, and tube potential (kVp).
+When CTDI<sub>vol</sub> is not available, it may be reconstructed using scanner model, tube potential (kVp), current (mA), rotation time (sec), pitch, and total collimation (mm). CTDIvol (mGy) will be automatically calculated using built-in normalized CTDIw (mGy/mAs)library (Lee et al. 2014) established for over 160 different scanner models from major manufacturers.
 
-<img width="277" height="320" alt="image" src="https://github.com/user-attachments/assets/b1ba19aa-91ec-4f2e-a4c1-4fa4b0ed5776" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/8165043d-bd7f-49e4-8e63-b74a9df65cd5" /><br>
 
-### CTDI<sub>vol</sub> unavailable
+Generic longitudinal tube current modulation (TCM) algorithm is implemented for illustrative purposes based on slice-specific current modulation curve generated for all phantoms by z slice. It should be noted that the current TCM algorithm is not representing that of a specific vendor. TCM strength can be entered: 0 represents no modulation and 1 represents the strongest modulation. Modulated current profile is displayed next to the phantom panel. When TCM strength is greater than zero, slice-average CTDIvol is displayed in the CTDIvol field.
 
-When CTDI<sub>vol</sub> is not available, it may be reconstructed using scanner model,
-tube potential (kVp), mAs, pitch, and collimation.
+### 2.2. Custom CTDI<sub>vol</sub> available
 
-<img width="277" height="324" alt="image" src="https://github.com/user-attachments/assets/dac620ee-7c74-4d44-9d08-4ea533e87a37" />
+Users enter CTDI<sub>vol</sub> and CTDI phantom type directly to the CTDIvol field. Then the label changes to "Custom CTDIvol mGy." This value **overrides** other scanner parameters above. Although users' specific scanner model is not available from the Manufacturer and Model dropdown menus, the dose calculation in NCICT is based on scanner-independent algorithm so that custom CTDIvol will drive resulting organ doses.
 
-### Tube current modulation (TCM)
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/36ee5a0b-969d-4d22-ac39-1a0123de910e" />
 
-A vendor-neutral, generic tube current modulation (TCM) model may be applied.
-Average CTDI<sub>vol</sub> is computed automatically.
+### 2.3. CT-related Dose Metrics
 
-<details>
-<summary><em>View TCM settings</em></summary>
+Dose-Length Product (DLP) will be calculated and displayed based on CTDIvol (mGy) and scan length (cm). Water Equivalent Diameter (WED) (cm) will be automatically calculated using the built-in WED library derived from DICOM-CT format of all voxel phantom library. WED is calculated at the middle of scan coverage by averaging the WEDs at the scan start and end locations. Finally, Size-Specific Dose Estimate (SSDE) is calculated using regression equations combined with WED.
 
-![TCM settings](https://user-images.githubusercontent.com/22055904/231936672-0cb38bbb-d3bd-4e75-ba94-a942a01d5d2d.png)
-
-</details>
+<img width="283" height="86" alt="image" src="https://github.com/user-attachments/assets/6a169767-973e-4873-9c0b-ad5b76a798d6" />
 
 ---
 
-## 3. Scan Range Definition
+## 3. Scan Coverage Definition
 
-Scan coverage may be defined interactively, numerically, or by selecting predefined
-NIH clinical protocols (e.g., head, chest, abdomen).
+Scan coverage may be defined interactively using mouse drag, numerically in **Scan Start cm** and **Scan End cm**, or by selecting predefined protocols (head, neck, chest, abdomen, pelvis, abdomen-pelvis, chest-abdomen-pelvis).
 
-<details>
-<summary><em>View scan range definition</em></summary>
-
-![Scan range definition](https://user-images.githubusercontent.com/22055904/231937560-bfdf708d-ae8b-4d03-bf6b-d808b5766592.png)
-
-</details>
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/3b61d716-94b9-46c0-9e1a-0ab68bafa1b2" /><br>
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/1e8a44ec-30c8-418a-8f20-88600140ab3d" />
 
 ---
 
 ## 4. Dose Output
 
-NCICT reports organ absorbed doses (mGy) and effective dose (mSv).
-Results are appropriate for **comparative and population-level analyses**, rather
-than individual risk estimation.
+NCICT reports organ absorbed doses (mGy) and effective dose (mSv). Results are appropriate for **comparative and population-level analyses**, rather than individual risk estimation. When size-dependent pediatric and adult phantoms are selected, detailed cardiac substructure doses will be displayed with on and off toggle icon.
 
-<details>
-<summary><em>View dose output table</em></summary>
+<img height="600" alt="image" src="https://github.com/user-attachments/assets/3675db62-2927-4b0c-b4da-5f619011cf54" />
+<img height="600" alt="image" src="https://github.com/user-attachments/assets/120b4cd7-b500-453e-95b0-5113a234228c" /><br>
 
-![Dose output table](https://user-images.githubusercontent.com/22055904/232103298-26b49011-1a4c-488d-bcd8-801c7b0026f6.png)
+Acronyms for the cardiac substructures are spelled out here:
+|Acronym|Cardiac Substructure|
+|-------|--------------------|
+|Heart wall|Heart wall|
+|H LA|Left Atrium|
+|H RA|Right Atrium|
+|H LV|Left Ventricle|
+|H RV|Right Ventricle|
+|H LVM|Left Ventricle Myocardium|
+|H LMCA|Left Main Coronary Artery|
+|H LADA|Left Anterior Descending Artery|
+|H LCA|Left Circumflex Artery|
+|H RCA|Right Coronary Artery|
+|H AV|Aortic Valve|
+|H MV|Mitral Valve|
+|H PV|Pulmonary Valve|
+|H TV|Tricuspid Valve|
 
-</details>
+## 5. Batch Calculation Mode
 
----
+A series of input parameters can be listed in csv format and NCICT can import it for batch dose calculation. A template file, **ncictBatchInput.csv** can be found in the NCI Dose Tools Repository where NCICT installation files are stored.
 
-## Batch Calculation Mode
+|Parameters|Note|
+|----------|----|
+|patientID|numerical patient ID|
+|scanStart cm|The distance of scan start location from the top of the patient's head|
+|scanEnd cm|The distance of scan end location from the top of the patient's head|
+|doseTarget|1=pediatric female,2=pediatric male,3=adult female,4=adult male,5=fetus,6=mother|
+|height cm|patient's height|
+|weight kg|patient's weight|
+|kVp|tube potential|
+|tcmStrength|TCM strength 0-1|
+|ctdiPhantom|1=16 cm head,2=32 cm body|
+|ctdivol mGy|CTDIvol|
 
-Batch mode supports automated dose calculation using CSV-formatted input files when
-CTDI<sub>vol</sub> is available.
+For **doseTarget** of fetus (doseTarget ID=5), the fetal age (month) must be entered to **weight kg**. Then pregnant woman phantom corresponding to the fetal age is selected for fetal dose calculations. The fetal age will override **height**.
+
+For **doseTarget** of mother (doseTarget ID=6), the fetal age (month) also can be entered to **weight kg**. The maternal organ dose will be included to output csv file. Again this entry overrides **height** parameter.
+
+NCICT will match a phantom with height, weight, or fetal age closest to the user-defined **height**, **weight**, and **fetal age**.
+
+Resulting csv file includes:
+> - Patient ID
+> - Scan Start cm
+> - Scan End cm
+> - Dose Target ID
+> - Height cm - patient (user input)
+> - Height cm - phantom (phantom's height matched to user input)
+> - Weight cm - patient (user input)
+> - Weight cm - phantom (phantom's weight matched to user input)
+> - kVp
+> - TCM Strength
+> - Head/Body CTDI phantom
+> - CTDIvol mGy
+> - Brain, Pituitiry glands, ..... Effective Dose mSv
