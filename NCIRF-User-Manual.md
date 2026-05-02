@@ -1,215 +1,373 @@
-# NCIRF 3.0
+# NCIRF 4
 _**NCI Dosimetry System for Radiography and Fluoroscopy**_
 
-![NCIRF overview](https://github.com/user-attachments/assets/c8ab733c-8a23-4258-9207-e3049a6a922e)
+[Screenshot placeholder: NCIRF 4 main window overview]
 
 ---
 
 ## Introduction
 
-The **National Cancer Institute Dosimetry System for Radiography and Fluoroscopy (NCIRF)**
-is a **reference-grade radiation dose estimation system** developed by the National
-Cancer Institute (NCI) for estimating organ absorbed doses and effective dose associated
-with diagnostic radiography, fluoroscopy, and fluoroscopically guided interventional
-procedures.
+The **National Cancer Institute Dosimetry System for Radiography and Fluoroscopy
+(NCIRF)** is a reference radiation dose estimation system developed by the
+National Cancer Institute (NCI) for estimating organ absorbed doses and effective
+dose associated with diagnostic radiography, fluoroscopy, and fluoroscopically
+guided interventional procedures.
 
-NCIRF integrates **computational human phantoms** with a streamlined **GEANT4 Monte
-Carlo radiation transport engine**. Unlike NCICT and NCINM, which rely on pre-calculated
-dose conversion coefficients, NCIRF performs **direct Monte Carlo radiation transport
-simulations** based on user-specified imaging and geometric parameters.
+NCIRF integrates computational human phantoms with a streamlined **GEANT4 Monte
+Carlo radiation transport engine**. Unlike NCICT and NCINM, which rely on
+pre-calculated dose conversion coefficients, NCIRF performs direct Monte Carlo
+radiation transport simulations based on user-specified imaging and geometric
+parameters.
 
-NCIRF supports **population-based dose evaluation, benchmarking, and regulatory-facing
-analyses**, rather than real-time or patient-specific clinical dose estimation.
-
-> **Intended use**  
-> NCIRF is intended for reference dose reconstruction and comparative analyses.  
-> It is **not intended** for real-time clinical decision support or site-specific
-> clinical optimization.
+NCIRF supports population-based dose evaluation, benchmarking, and retrospective
+dose reconstruction. It is not intended for real-time clinical decision support
+or site-specific clinical optimization.
 
 ---
 
-## Calculation Workflow (Overview)
+## Calculation Workflow
 
 | Step | Description |
 |---|---|
-| 1 | Select phantom library and patient characteristics |
-| 2 | Define x-ray beam spectrum and output |
-| 3 | Specify beam geometry and isocenter |
-| 4 | Run Monte Carlo simulations |
-| 5 | Review organ and effective dose output |
+| 1 | Select the phantom library and patient characteristics |
+| 2 | Define x-ray beam spectrum and dose quantity |
+| 3 | Specify beam geometry, isocenter, and table thickness |
+| 4 | Run GEANT4 Monte Carlo simulations |
+| 5 | Review organ dose, error, PSD, and effective dose |
+| 6 | Optionally run multiple cases through Batch Manager |
 
 ---
 
 ## 1. Patient Characteristics
 
-Two libraries of computational human phantoms are available in **NCIRF 3.0**:
-- **Reference size** phantoms  
-- **Size-specific** phantoms  
+NCIRF 4 supports three phantom library categories:
 
-### Reference size phantoms
+- **Reference phantoms**
+- **Size-dependent phantoms**
+- **Pregnant phantoms**
 
-Reference size phantoms are categorized by body posture:
-- Arms **Raised**
-- Arms **Lowered**
-- Arms **Rotated**
+### Reference Phantoms
 
-Users select patient **age** and **gender** from ICRP-defined reference groups.
+Reference phantoms are available in three arm/posture libraries:
+
+- **Arm raised reference phantom**
+- **Arm lowered reference phantom**
+- **Arm rotated reference phantom**
+
+Users select the reference phantom by choosing:
+
+- Arm posture
+- Age group
+- Sex
+
 Reference height and weight are displayed automatically and are not editable.
+For ages that fall between reference groups, users may select the nearest
+reference age group or perform external interpolation as needed.
 
-For patients whose ages fall between reference groups, users may interpolate organ
-doses or select the nearest reference age group.
+[Screenshot placeholder: Reference phantom selection panel]
 
-<details>
-<summary><em>View reference-size phantom selection</em></summary>
+### Size-Dependent Phantoms
 
-![Reference size tab](https://github.com/user-attachments/assets/d0b654c4-f9c7-4a9b-8cb7-edca3ec893aa)
+The size-dependent phantom library contains **362 phantoms**:
 
-</details>
+- Pediatric female
+- Pediatric male
+- Adult female
+- Adult male
 
-### Size-specific phantoms
+Users select size-dependent phantoms by entering or adjusting:
 
-Size-specific phantoms include:
-- **169 pediatric models** (79 male, 90 female)
-- **193 adult models** (93 male, 100 female)
+- Age group
+- Sex
+- Height (cm)
+- Weight (kg)
 
-Users specify **age group**, **gender**, **height (cm)**, and **weight (kg)**.
-Selection of the appropriate age group is essential for accurate calculation of
-active and shallow bone marrow doses, which rely on age-dependent dose response
-functions.
+NCIRF 4 automatically matches the entered height and weight to the nearest
+available phantom grid point. Height and weight bins can be adjusted with the
+cursor up/down keys. Users may also select a phantom by clicking the
+height-weight phantom map.
 
-<details>
-<summary><em>View size-specific phantom selection and height–weight map</em></summary>
+Selection of the correct pediatric/adult and sex group is important for active
+and shallow marrow dose calculations, because those calculations use
+age-dependent dose response functions.
 
-![Size-specific tab](https://github.com/user-attachments/assets/b4091c9c-13bf-4bc3-b957-a3872bde8fbf)
-![Phantom height–weight map](https://github.com/user-attachments/assets/fab3cb26-9c50-4511-afe2-dd4610517b25)
+[Screenshot placeholder: Size-dependent phantom selection panel]
 
-</details>
+[Screenshot placeholder: Size-dependent height-weight phantom map]
+
+### Pregnant Phantoms
+
+Pregnant phantoms are selected by gestational age. Available fetal ages are:
+
+- 8wk
+- 10wk
+- 15wk
+- 20wk
+- 25wk
+- 30wk
+- 35wk
+- 38wk
+
+When using pregnant phantoms, height and weight are not used.
+
+[Screenshot placeholder: Pregnant phantom selection panel]
 
 ---
 
 ## 2. X-ray Beam Data
 
-Users define the x-ray beam spectrum by selecting combinations of:
-- Peak tube potential (kVp)
-- Half-value layer (HVL, mm Al)
+Users define the x-ray beam spectrum by selecting a kVp and half-value layer
+(HVL) combination. NCIRF 4 provides predefined kVp-HVL combinations.
 
-A predefined set of kVp–HVL combinations is provided in NCIRF 3.0.
+Additional beam parameters include:
 
-Additional parameters include:
-- Source-to-isocenter distance (SID, cm)
-- Field width and height at isocenter (cm)
-- **Dose Area Product (DAP, Gy·cm²)**
+- Source-to-isocenter distance (**SID**, cm)
+- Field width at isocenter (**FW**, cm)
+- Field height at isocenter (**FH**, cm)
+- Dose-area product (**DAP**, Gy-cm2)
 
-DAP is required to convert Monte Carlo–derived dose per particle into absolute
-absorbed organ doses.
+DAP is required to scale Monte Carlo output to absolute absorbed organ dose.
+NCIRF 4 automatically selects the appropriate dose response function (DRF).
 
-<details>
-<summary><em>View x-ray beam parameter input</em></summary>
-
-![X-ray beam data](https://user-images.githubusercontent.com/22055904/232158863-b360d75f-2f02-429f-a98a-99d4a1eee51b.png)
-
-</details>
+[Screenshot placeholder: X-ray beam input panel]
 
 ---
 
 ## 3. Beam Geometry
 
 Beam orientation is defined using:
-- **Positioner Primary Angle (PPA)**
-- **Positioner Secondary Angle (PSA)**
 
-Angles may be entered numerically, adjusted using arrow controls, or selected from
-predefined beam directions consistent with the NEMA DICOM standard.
+- **Practitioner Primary Angle (PPA)**
+- **Practitioner Secondary Angle (PSA)**
 
-<details>
-<summary><em>View beam geometry definition</em></summary>
+Angles may be entered numerically, adjusted using cursor up/down keys, or
+selected using predefined beam directions. PSA supports a range of **-90 to
+90 degrees**. NCIRF automatically adjusts PSA limits based on SID and phantom
+size.
 
-![Beam geometry](https://user-images.githubusercontent.com/22055904/232158731-584d5194-08fd-451b-97a7-460077ccc870.png)
+NCIRF also checks the source position against the selected phantom bounding box.
+When SID, PPA, or PSA is edited, the program updates the allowed PPA/PSA range
+using the current SID, PPA/PSA combination, and phantom dimensions. If an entered
+angle would place the x-ray source inside the phantom box, NCIRF automatically
+clamps the angle to the nearest allowed value that keeps the source outside the
+phantom. The current allowed PPA and PSA ranges are displayed next to the angle
+inputs. SID is limited to a minimum of 30 cm.
 
-</details>
+Users also define:
+
+- Isocenter X, Y, and Z
+- Table thickness
+
+[Screenshot placeholder: Beam geometry and angle control panel]
 
 ---
 
 ## 4. Phantom and Beam Geometry Views
 
-Phantom views (top, frontal, and lateral) display:
-- Isocenter location
-- Beam width and height
-- X-ray source position and beam direction
+The main GUI displays top, frontal, and lateral views of the selected phantom.
+These views show:
 
-Users may reposition the isocenter interactively.
-Patient bed thickness (**Bed Thickness, cm**) is explicitly included in Monte Carlo
-calculations.
+- Isocenter position
+- Beam field box
+- Field width and height
+- X-ray source direction
+- Table position and thickness
 
-<details>
-<summary><em>View phantom and beam geometry</em></summary>
+The field box can be moved by mouse drag. Phantom picture resolution has been
+improved in NCIRF 4 for clearer visual feedback.
 
-![Phantom and beam views](https://github.com/user-attachments/assets/edf3f29d-1a6c-48e4-9783-bb7053c6f544)
-
-</details>
+[Screenshot placeholder: Phantom views with draggable field box]
 
 ---
 
-## 5. Monte Carlo Dose Calculations
+## 5. Monte Carlo Dose Calculation
 
-Users specify the number of **Monte Carlo histories** to control statistical
-uncertainty.
+Users specify:
 
-From NCIRF version 2.0 onward, **multithreading** is supported, with options ranging
-from 1 to 24 threads. Optimal performance typically corresponds to the number of
-available CPU cores.
+- Number of Monte Carlo histories
+- Thread count for multithreaded execution
 
-Monte Carlo simulations are executed in the background using GEANT4.
+GEANT4 simulations run in the background. NCIRF 4 includes:
 
-*Note: During Monte Carlo execution, the user interface may appear temporarily
-unresponsive.*
+- MC calculation progress bar with percent display
+- Stop button for dose calculation
+- Faster backend calculation and UI update behavior
 
-<details>
-<summary><em>View Monte Carlo performance scaling</em></summary>
+Thread count should generally be selected based on available CPU cores and the
+desired balance between speed and system responsiveness.
 
-![Monte Carlo performance](https://user-images.githubusercontent.com/22055904/232160702-00357c79-9117-47eb-88e2-66eb68996189.png)
-
-</details>
+[Screenshot placeholder: Monte Carlo progress bar and stop button]
 
 ---
 
 ## 6. Dose Output
 
-Following completion of the simulation, the output table reports:
-- Organ absorbed doses (mGy)
-- Monte Carlo statistical uncertainties (%)
+After calculation, NCIRF reports:
 
-Effective dose (mSv) is calculated using tissue weighting factors defined in
+- Organ absorbed dose (mGy)
+- Monte Carlo statistical error (%)
+- Peak skin dose (PSD)
+- Effective dose (mSv)
+
+Dose and error values are right-aligned in the main GUI table for easier
+scanning.
+
+Effective dose is calculated using tissue weighting factors defined in
 **ICRP Publication 103**.
 
-From NCIRF version 2.0 onward, **peak skin dose (PSD)** is also calculated.
-Approximately **10⁵ histories** are typically sufficient to achieve stable PSD
-estimates.
-
-<details>
-<summary><em>View dose output</em></summary>
-
-![Dose output](https://user-images.githubusercontent.com/22055904/232164876-9b9abba8-fbcc-44c4-b78d-367c5ce3c30f.png)
-
-</details>
+[Screenshot placeholder: Main GUI dose and error output table]
 
 ---
 
 ## 7. Batch Manager
 
-**Batch Manager** supports automated execution of multiple simulation cases.
+NCIRF 4 uses a single unified **Batch Manager** for reference, size-dependent,
+and pregnant phantom calculations.
 
-Two versions are available:
-- **Batch Manager – Reference size**
-- **Batch Manager – Size-specific**
+[Screenshot placeholder: Unified Batch Manager window]
 
-Batch parameter sets may be saved, loaded, and executed. In addition, MCNP input
-files may be generated for execution on external computing environments.
+### Batch Manager Columns
 
-<details>
-<summary><em>View Batch Manager interfaces</em></summary>
+Batch Manager uses compact headers:
 
-![Batch Manager – Reference size](https://github.com/user-attachments/assets/d4b8ee82-b5b1-48ed-aa96-55bbcee0f896)
-![Batch Manager – Size-specific](https://github.com/user-attachments/assets/5760a0ca-78fb-4f67-868c-14670d74fb57)
+| Header | Description |
+|---|---|
+| ID | Patient identification number |
+| PhtLib | Phantom Library ID |
+| Age | Age in years, or gestational week for fetus such as 8wk |
+| Sex | f=female, m=male |
+| HT | Height in cm |
+| WT | Weight in kg |
+| kVp | X-ray energy kVp |
+| HVL | Half-value layer |
+| SID | Source-to-isocenter distance |
+| FW | Field width in cm |
+| FH | Field height in cm |
+| DAP | Dose-area product in Gy-cm2 |
+| PPA | Practitioner primary angle |
+| PSA | Practitioner secondary angle |
+| ISOX | Isocenter X |
+| ISOY | Isocenter Y |
+| ISOZ | Isocenter Z |
+| Tbl | Table thickness in cm |
+| Hist | Monte Carlo particle history |
+| Thread | Thread number for hyperthreading |
+| Run | Check to run |
+| Progress | Batch calculation progress |
 
-</details>
+Hovering over the Batch Manager header displays a more detailed tooltip for
+each column.
+
+### Phantom Library IDs
+
+| PhtLib | Phantom library |
+|---|---|
+| 1 | Arm raised reference phantom |
+| 2 | Arm lowered reference phantom |
+| 3 | Arm rotated reference phantom |
+| 4 | Size-dependent phantom |
+| 5 | Pregnant phantom |
+
+### Batch Input Rules
+
+For **reference phantoms** (`PhtLib` 1, 2, or 3):
+
+- `Age` and `Sex` are used.
+- `Age` is automatically matched to the nearest supported reference age.
+- `HT` and `WT` are ignored and left blank in the Batch Manager.
+
+For **size-dependent phantoms** (`PhtLib` 4):
+
+- `Age`, `Sex`, `HT`, and `WT` are used.
+- Pediatric/adult and female/male phantom group is derived from `Age` and `Sex`.
+- Pediatric is defined as age less than 20 years.
+- Height and weight are automatically matched to the nearest available
+  size-dependent phantom.
+
+For **pregnant phantoms** (`PhtLib` 5):
+
+- `Age` should use week notation, such as `8wk`, `10wk`, or `35wk`.
+- `Sex`, `HT`, and `WT` are ignored and left blank in the Batch Manager.
+
+`Sex` should be entered as `f` or `m`. CSV load also accepts `F`, `M`, and legacy
+numeric values `1` and `2`.
+
+### Editing Batch Rows
+
+Batch Manager cells can be edited directly. When a row value changes, NCIRF
+normalizes the phantom-related fields and reflects the selected row in the main
+GUI.
+
+Examples:
+
+- Editing `PhtLib`, `Age`, or `Sex` updates the selected phantom.
+- Editing `HT` or `WT` for a size-dependent phantom snaps to the nearest phantom.
+- Editing reference or pregnant rows clears unused height and weight fields.
+
+### Running Batch Calculations
+
+Use the `Run` checkbox to select rows for calculation. `Select All` and
+`Deselect All` buttons are available for the Run checkboxes.
+
+During batch calculation:
+
+- The active row progress is shown in the `Progress` column.
+- Completed rows remain at `100%`.
+- Dose and error results are stored internally.
+- When a completed row is selected, its stored dose and error results are shown
+  in the main GUI.
+- While the next row is running, the previous completed dose and error values
+  remain visible until the next result is ready.
+
+### Saving and Loading Batch CSV Files
+
+`Save Batch` writes:
+
+- Input parameters
+- Completion progress
+- Dose result columns
+- Error result columns
+
+Dose columns use the prefix `Dose`, such as:
+
+- Dose Brain
+- Dose Thyroid
+- Dose Effective dose mSv
+
+Error columns use the prefix `Error`, such as:
+
+- Error Brain
+- Error Thyroid
+- Error Effective dose
+
+Rows that have not completed are saved with blank progress/result fields.
+
+`Load Batch` restores input parameters into Batch Manager. If the CSV contains
+completed results, NCIRF loads those results internally and displays them in the
+main GUI when the completed row is selected.
+
+[Screenshot placeholder: Saved Batch CSV showing input, Progress, Dose columns, and Error columns]
+
+### MCNP Input Generation
+
+Batch Manager can generate MCNP input files for all supported phantom libraries:
+
+- Reference phantoms
+- Size-dependent phantoms
+- Pregnant phantoms
+
+This is intended for external computing environments where MCNP input files are
+run outside the NCIRF GUI.
+
+---
+
+## 8. Notes and Limitations
+
+- NCIRF is intended for reference dose reconstruction and comparative analyses.
+- It is not intended for real-time clinical decision support.
+- Monte Carlo uncertainty depends on the number of particle histories.
+- Pregnant phantom calculations use gestational age rather than patient height
+  and weight.
+- Batch result values are only available for rows that have completed
+  calculation or have been loaded from a saved Batch CSV containing completed
+  results.
