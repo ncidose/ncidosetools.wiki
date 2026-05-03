@@ -9,3 +9,9 @@ Manuals for the NCI Dose Tools. The NCI dose team is currently updating the manu
 [<img width="275" alt="image" src="https://github.com/user-attachments/assets/4b31efc4-edb6-49fa-b61a-c89f788f7c5d" />](https://github.com/ncidosimetry/ncidoseforum/wiki/NCIRF-User-Manual)
 
 [<img width="275" alt="image" src="https://github.com/user-attachments/assets/ed52d936-1c2e-480a-9739-e94492dc8dcc" />](https://github.com/ncidosimetry/ncidoseforum/wiki/PHANTOM-User-Manual)
+
+NCICT4API User Manual
+
+NCIRF4API User Manual
+
+NCINM2API User Manual
