@@ -141,14 +141,13 @@ The Batch CSV uses the same calculation parameters as the NCICT API. The API use
 Required Batch CSV column order:
 
 ```text
-dose_target, age, sex, height, weight, wed, start, end, kvp, tcm_strength, head_body, ctdivol, custom_ma
+age, sex, height, weight, wed, start, end, kvp, tcm_strength, head_body, ctdivol, custom_ma
 ```
 
 Additional empty columns may be placed after **custom_ma** to enter slice-specific custom mA values across Excel cells.
 
 |Parameters|Note|
 |----------|----|
-|`dose_target`|`patient`, `fetus`, or `mother`|
 |`age`|Patient age in years for `patient`; gestational age such as `8wk`, `30wk`, or `38wk` for `fetus` and `mother`|
 |`sex`|`f` or `m` for `patient`; leave blank for `fetus` and `mother`|
 |`height`|Patient height in cm; optional|
@@ -166,26 +165,73 @@ If a `patientID` column is included, NCICT uses it in the output. If `patientID`
 
 NCICT matches the closest phantom based on age, sex, height, weight, and WED when those values are provided.
 
-For `patient`, NCICT automatically selects the pediatric or adult phantom group using age and sex. Age < 20 is treated as pediatric. For `fetus` and `mother`, enter gestational age using week text such as `8wk`, `10wk`, `15wk`, `20wk`, `25wk`, `30wk`, `35wk`, or `38wk`.
+NCICT automatically determines the dose target and phantom group from the input:
+
+- `age` in years with `sex`: patient dose using age/sex reference matching
+- `age` in years with `sex` and `wed`: patient dose using WED-based body size matching
+- `age` in years with `sex`, `height`, and `weight`: patient dose using height/weight body size matching
+- `age` in weeks, e.g., `38wk`, with blank `height`: fetus dose
+- `age` in weeks with any `height` value: mother dose
+
+Age < 20 is treated as pediatric for patient dose. Supported pregnant phantom ages are `8wk`, `10wk`, `15wk`, `20wk`, `25wk`, `30wk`, `35wk`, and `38wk`.
+
+### WED-based phantom matching
+
+When `age`, `sex`, and `wed` are provided for patient dose, NCICT first determines the patient phantom group from age and sex:
+
+- age < 20 and `sex = f`: pediatric female
+- age < 20 and `sex = m`: pediatric male
+- age >= 20 and `sex = f`: adult female
+- age >= 20 and `sex = m`: adult male
+
+For WED-based matching, NCICT uses the scan range to determine the anatomical region. WED-based matching is applied when `start` and `end` match one of the supported landmark ranges:
+
+|Region|start|end|
+|------|-----|---|
+|Chest|1004|1007|
+|Abdomen|1006|1008|
+|Pelvis|1008|1009|
+|AP|1006|1009|
+|CAP|1004|1009|
+
+NCICT then estimates a target body weight from WED using region-, age-, and sex-specific regression equations. A fixed target height is assigned from the age/sex group:
+
+|Group|Target height|
+|-----|-------------|
+|age < 1 year|47 cm|
+|1 <= age < 5 years|76 cm|
+|5 <= age < 10 years|115 cm|
+|10 <= age < 15 years|145 cm|
+|15 <= pediatric age < 20 years|165 cm|
+|adult female|165 cm|
+|adult male|175 cm|
+
+The estimated target weight is limited to the available body size range, and NCICT selects the closest available size-dependent phantom within the same phantom group. The closest phantom is determined by minimizing:
+
+```text
+|target height - phantom height| + |target weight - phantom weight|
+```
+
+If the scan range does not match one of the supported WED landmark ranges, NCICT falls back to age/sex-based matching using internally estimated reference height and weight.
 
 `start` and `end` may be scan positions in cm or landmark IDs. If one value is a landmark ID, the other must also be a landmark ID.
 
 When editing the Batch CSV in Excel, custom mA values can be entered across multiple cells starting at the **custom_ma** column:
 
-|dose_target|age|sex|height|weight|wed|start|end|kvp|tcm_strength|head_body|ctdivol|custom_ma|||||||
-|-----------|---|---|------|------|---|-----|---|---|------------|---------|-------|---------|---|---|---|---|---|---|
-|patient|10|f|||25|0|20|120|-1|1|20|100|200|300|400|500|600|700|
+|age|sex|height|weight|wed|start|end|kvp|tcm_strength|head_body|ctdivol|custom_ma|||||||
+|---|---|------|------|---|-----|---|---|------------|---------|-------|---------|---|---|---|---|---|---|
+|10|f|||25|0|20|120|-1|1|20|100|200|300|400|500|600|700|
 
 Do not add commas, brackets, or quotation marks when entering custom mA values across Excel cells. NCICT reads the **custom_ma** cell and all numeric cells to its right as one custom mA profile. Leave these cells blank when `tcm_strength` is not `-1`.
 
 Example Batch CSV rows:
 
 ```csv
-dose_target,age,sex,height,weight,wed,start,end,kvp,tcm_strength,head_body,ctdivol,custom_ma,,,,,,
-patient,10,f,150,50,20,0,20,120,0,1,20,,,,,,,
-patient,10,f,,,25,0,20,120,-1,1,20,100,200,300,400,500,600,700
-fetus,38wk,,,,,1004,1009,120,0,2,20,,,,,,,
-mother,30wk,,,,,1004,1009,120,0,2,20,,,,,,,
+age,sex,height,weight,wed,start,end,kvp,tcm_strength,head_body,ctdivol,custom_ma,,,,,,
+10,f,,,,0,20,120,0,1,20,,,,,,,
+10,f,,,25,0,20,120,-1,1,20,100,200,300,400,500,600,700
+38wk,,,,,1004,1009,120,0,2,20,,,,,,,
+30wk,,164,,,1004,1009,120,0,2,20,,,,,,,
 ```
 
 Output CSV includes:
