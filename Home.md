@@ -10,8 +10,8 @@ Manuals for the NCI Dose Tools. The NCI dose team is currently updating the manu
 
 [<img width="275" alt="image" src="https://github.com/user-attachments/assets/ed52d936-1c2e-480a-9739-e94492dc8dcc" />](https://github.com/ncidosimetry/ncidoseforum/wiki/PHANTOM-User-Manual)
 
-[NCICTAPI User Manual](https://github.com/ncidosimetry/ncidosetools/wiki/NCICTAPI)
+[NCICTAPI User Manual](https://github.com/ncidosimetry/ncidosetools/wiki/NCICTAPI-User-Manual)
 
-[NCIRFAPI User Manual](https://github.com/ncidosimetry/ncidosetools/wiki/NCIRFAPI)
+[NCIRFAPI User Manual](https://github.com/ncidosimetry/ncidosetools/wiki/NCIRFAPI-User-Manual)
 
-[NCINMAPI User Manual](https://github.com/ncidosimetry/ncidosetools/wiki/NCINMAPI)
+[NCINMAPI User Manual](https://github.com/ncidosimetry/ncidosetools/wiki/NCINMAPI-User-Manual)
