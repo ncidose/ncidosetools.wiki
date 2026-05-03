@@ -36,29 +36,29 @@ When ICRP phantoms are selected, reference height and weight are automatically a
 
 If a patient’s age falls between reference groups, users may interpolate organ doses or select the nearest reference age group.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/85223077-bce2-46e7-92c0-f53231b252e7" />
+<img width="350" alt="ICRP reference phantom selection" src="images/ncict4/gui_icrp_selection.png" />
 
 ### 1.2 Height- and weight-based selection: size-dependent phantom library
 
 When patient height and weight are available, users may directly specify body size within the pediatric or adult phantom libraries. This approach maps the patient’s body size to the closest matching size-dependent phantom. Phantom height and weight can be adjusted using the + and − buttons.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/504fd5d2-bc12-4faa-8333-f45884098ed8" />
+<img width="300" alt="Height and weight input fields" src="images/ncict4/gui_size_inputs.png" />
 
 Alternatively, users can click the **"Phantom Height Weight Map"** button to access an interactive size map. Blue cells representing height and weight can be selected and will be reflected in the main panel.
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/8924a3a4-a45f-463e-b3a1-e98008e2fcd7" />
+<img width="600" alt="Phantom height and weight map" src="images/ncict4/gui_size_map.png" />
 
 ### 1.3 Fetus models
 
 When fetal organ doses are of interest, users can select the **"Fetus"** tab and specify fetal age (8–38 weeks). Because fetal age may not directly correspond to maternal abdominal diameter, the maximum **maternal abdominal diameter (cm)** is also displayed to assist in selecting the most appropriate phantom.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/88de4ea8-84b2-4d8d-b101-69a07fd38b74" />
+<img width="350" alt="Fetus phantom selection" src="images/ncict4/gui_fetus_selection.png" />
 
 ### 1.4 Pregnant women phantoms
 
 When maternal organ doses are of interest, fetal age (or maternal abdominal diameter) can be selected under the **"Mother"** tab.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/1e973b2d-da1d-4d0e-9995-9ff9b22bd0b0" />
+<img width="350" alt="Mother phantom selection" src="images/ncict4/gui_mother_selection.png" />
 
 ---
 
@@ -70,7 +70,8 @@ Two scanner parameter scenarios are supported.
 
 When CTDI<sub>vol</sub> is not available, it can be reconstructed using scanner model, tube potential (kVp), current (mA), rotation time (sec), pitch, and total collimation (mm). CTDI<sub>vol</sub> (mGy) is automatically calculated using a built-in normalized CTDI<sub>w</sub> (mGy/mAs) library (Lee et al., 2014) for over 160 scanner models.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/8165043d-bd7f-49e4-8e63-b74a9df65cd5" /><br>
+<img width="300" alt="Scanner information panel with calculated CTDIvol" src="images/ncict4/gui_scanner_information.png" />
+<img width="140" alt="Tube current modulation profile" src="images/ncict4/gui_tcm_profile.png" /><br>
 
 A generic longitudinal tube current modulation (TCM) model is implemented for illustrative purposes. It is not vendor-specific. TCM strength ranges from 0 (no modulation) to 1 (maximum modulation). The modulated current profile is displayed next to the phantom panel.
 
@@ -78,7 +79,7 @@ A generic longitudinal tube current modulation (TCM) model is implemented for il
 
 Users may directly enter CTDI<sub>vol</sub> and CTDI phantom type. This value **overrides** all other scanner parameters. NCICT uses a scanner-independent algorithm, so CTDI<sub>vol</sub> drives organ dose estimation even when a specific scanner model is not listed.
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/36ee5a0b-969d-4d22-ac39-1a0123de910e" />
+<img width="300" alt="Scanner information panel with CTDIvol input" src="images/ncict4/gui_scanner_ctdivol.png" />
 
 ### 2.3 CT-related Dose Metrics
 
@@ -86,7 +87,7 @@ Users may directly enter CTDI<sub>vol</sub> and CTDI phantom type. This value **
 - **WED (cm)** is derived from voxel phantom data  
 - **SSDE** is calculated using regression equations based on WED  
 
-<img width="283" height="86" alt="image" src="https://github.com/user-attachments/assets/6a169767-973e-4873-9c0b-ad5b76a798d6" />
+<img width="330" alt="CT dose metric outputs" src="images/ncict4/gui_dose_metrics.png" />
 
 ---
 
@@ -97,8 +98,25 @@ Scan coverage can be defined:
 - numerically (Scan Start cm / Scan End cm)  
 - using predefined protocols  
 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/3b61d716-94b9-46c0-9e1a-0ab68bafa1b2" /><br>
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/1e8a44ec-30c8-418a-8f20-88600140ab3d" />
+<img width="600" alt="Phantom display with scan coverage box" src="images/ncict4/gui_phantom_scan_coverage.png" /><br>
+<img width="600" alt="Scan coverage controls" src="images/ncict4/gui_scan_coverage_controls.png" />
+
+Scan start and end locations can be specified either as distances from the top of the head in cm or as anatomical landmark IDs, as shown below. If a landmark ID is used for one boundary, a landmark ID should also be used for the other boundary.
+
+<img width="600" alt="Anatomical landmark IDs" src="images/ncict4/landmark.png" />
+
+Common protocol ranges can be entered using the following landmark ID pairs:
+
+|Protocol|Start landmark ID|End landmark ID|
+|--------|-----------------|---------------|
+|Head|1001|1003|
+|Neck|1002|1005|
+|Chest|1004|1007|
+|Abdomen|1006|1008|
+|Pelvis|1008|1009|
+|Abdomen-pelvis|1006|1009|
+|Chest-abdomen-pelvis|1004|1009|
+|Whole body|1001|1010|
 
 ---
 
@@ -108,8 +126,7 @@ NCICT reports organ absorbed dose (mGy) and effective dose (mSv). Results are in
 
 Detailed cardiac substructure doses are available when size-dependent phantoms are selected.
 
-<img height="600" alt="image" src="https://github.com/user-attachments/assets/3675db62-2927-4b0c-b4da-5f619011cf54" />
-<img height="600" alt="image" src="https://github.com/user-attachments/assets/120b4cd7-b500-453e-95b0-5113a234228c" /><br>
+<img height="600" alt="Organ dose output table" src="images/ncict4/gui_organ_dose_output.png" /><br>
 
 ### Cardiac Substructure Acronyms
 
@@ -153,8 +170,8 @@ Additional empty columns may be placed after **custom_ma** to enter slice-specif
 |`height`|Patient height in cm; optional|
 |`weight`|Patient weight in kg; optional|
 |`wed`|Water equivalent diameter in cm; optional|
-|`start`|Scan start location from the top of the head in cm, or landmark ID|
-|`end`|Scan end location from the top of the head in cm, or landmark ID|
+|`start`|Scan start location from the top of the head in cm, or an anatomical landmark ID|
+|`end`|Scan end location from the top of the head in cm, or an anatomical landmark ID|
 |`kvp`|Tube potential|
 |`tcm_strength`|TCM strength from `0` to `1`; use `-1` for custom mA values|
 |`head_body`|`1`=16 cm CTDI phantom, `2`=32 cm CTDI phantom|
@@ -162,11 +179,6 @@ Additional empty columns may be placed after **custom_ma** to enter slice-specif
 |`custom_ma`|Required when `tcm_strength = -1`; enter the first custom mA value here|
 
 If a `patientID` column is included, NCICT uses it in the output. If `patientID` is omitted, rows are numbered automatically.
-
-Scan start and end location can be defined using the distance from the top of the head or anatomical landmark ID described below:
-
-<img width="600" alt="landmark" src="https://github.com/user-attachments/assets/98e4f463-5dc5-452f-b695-a67b539c211b" />
-
 
 NCICT matches the closest phantom based on age, sex, height, weight, and WED when those values are provided.
 
@@ -219,7 +231,7 @@ The estimated target weight is limited to the available body size range, and NCI
 
 If the scan range does not match one of the supported WED landmark ranges, NCICT falls back to age/sex-based matching using internally estimated reference height and weight.
 
-`start` and `end` may be scan positions in cm or landmark IDs. If one value is a landmark ID, the other must also be a landmark ID.
+The anatomical landmark IDs described in Section 3 may also be used for `start` and `end` in Batch CSV input.
 
 When editing the Batch CSV in Excel, custom mA values can be entered across multiple cells starting at the **custom_ma** column:
 
