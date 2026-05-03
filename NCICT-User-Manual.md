@@ -1,4 +1,4 @@
-# NCICT4.20260415
+# NCICT4.20260502
 **NCI Dosimetry System for Computed Tomography**
 
 ---
@@ -134,31 +134,64 @@ Detailed cardiac substructure doses are available when size-dependent phantoms a
 
 ## 5. Batch Calculation Mode
 
-Input parameters can be provided in CSV format. A template file (**ncictBatchInput.csv**) is available in the repository.
+Input parameters can be provided in CSV format. A template file (**ncictBatchInput.csv**) is available in the repository and can be edited in Excel.
+
+The Batch CSV uses the same calculation parameters as the NCICT API. The API uses JSON format and GUI Batch uses CSV format, but the parameter names and meanings are the same.
+
+Required Batch CSV column order:
+
+```text
+dose_target, age, sex, height, weight, wed, start, end, kvp, tcm_strength, head_body, ctdivol, custom_ma
+```
+
+Additional empty columns may be placed after **custom_ma** to enter slice-specific custom mA values across Excel cells.
 
 |Parameters|Note|
 |----------|----|
-|patientID|Numerical patient ID|
-|scanStart cm|Distance from top of head|
-|scanEnd cm|Distance from top of head|
-|doseTarget|1=pediatric female, 2=pediatric male, 3=adult female, 4=adult male, 5=fetus, 6=mother|
-|height cm|Patient height|
-|weight kg|Patient weight|
-|kVp|Tube potential|
-|tcmStrength|TCM strength (0–1)|
-|ctdiPhantom|1=16 cm head, 2=32 cm body|
-|ctdivol mGy|CTDIvol|
+|`dose_target`|`patient`, `fetus`, or `mother`|
+|`age`|Patient age in years for `patient`; gestational age such as `8wk`, `30wk`, or `38wk` for `fetus` and `mother`|
+|`sex`|`f` or `m` for `patient`; leave blank for `fetus` and `mother`|
+|`height`|Patient height in cm; optional|
+|`weight`|Patient weight in kg; optional|
+|`wed`|Water equivalent diameter in cm; optional|
+|`start`|Scan start location from the top of the head in cm, or landmark ID|
+|`end`|Scan end location from the top of the head in cm, or landmark ID|
+|`kvp`|Tube potential|
+|`tcm_strength`|TCM strength from `0` to `1`; use `-1` for custom mA values|
+|`head_body`|`1`=16 cm CTDI phantom, `2`=32 cm CTDI phantom|
+|`ctdivol`|CTDI<sub>vol</sub> in mGy|
+|`custom_ma`|Required when `tcm_strength = -1`; enter the first custom mA value here|
 
-For fetus (doseTarget=5), fetal age (months) is entered in **weight kg** and overrides height.
+If a `patientID` column is included, NCICT uses it in the output. If `patientID` is omitted, rows are numbered automatically.
 
-For mother (doseTarget=6), fetal age may also be entered in **weight kg**.
+NCICT matches the closest phantom based on age, sex, height, weight, and WED when those values are provided.
 
-NCICT matches the closest phantom based on input parameters.
+For `patient`, NCICT automatically selects the pediatric or adult phantom group using age and sex. Age < 20 is treated as pediatric. For `fetus` and `mother`, enter gestational age using week text such as `8wk`, `10wk`, `15wk`, `20wk`, `25wk`, `30wk`, `35wk`, or `38wk`.
+
+`start` and `end` may be scan positions in cm or landmark IDs. If one value is a landmark ID, the other must also be a landmark ID.
+
+When editing the Batch CSV in Excel, custom mA values can be entered across multiple cells starting at the **custom_ma** column:
+
+|dose_target|age|sex|height|weight|wed|start|end|kvp|tcm_strength|head_body|ctdivol|custom_ma|||||||
+|-----------|---|---|------|------|---|-----|---|---|------------|---------|-------|---------|---|---|---|---|---|---|
+|patient|10|f|||25|0|20|120|-1|1|20|100|200|300|400|500|600|700|
+
+Do not add commas, brackets, or quotation marks when entering custom mA values across Excel cells. NCICT reads the **custom_ma** cell and all numeric cells to its right as one custom mA profile. Leave these cells blank when `tcm_strength` is not `-1`.
+
+Example Batch CSV rows:
+
+```csv
+dose_target,age,sex,height,weight,wed,start,end,kvp,tcm_strength,head_body,ctdivol,custom_ma,,,,,,
+patient,10,f,150,50,20,0,20,120,0,1,20,,,,,,,
+patient,10,f,,,25,0,20,120,-1,1,20,100,200,300,400,500,600,700
+fetus,38wk,,,,,1004,1009,120,0,2,20,,,,,,,
+mother,30wk,,,,,1004,1009,120,0,2,20,,,,,,,
+```
 
 Output CSV includes:
 > - Patient ID  
-> - Scan Start / End  
 > - Dose Target  
-> - Patient & phantom height/weight  
+> - Age, sex, height, weight, WED, and scan start/end  
 > - Scanner parameters  
+> - Matched phantom group and matched phantom size or fetal age  
 > - Organ doses and effective dose  
