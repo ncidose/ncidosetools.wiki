@@ -163,6 +163,11 @@ Additional empty columns may be placed after **custom_ma** to enter slice-specif
 
 If a `patientID` column is included, NCICT uses it in the output. If `patientID` is omitted, rows are numbered automatically.
 
+Scan start and end location can be defined using the distance from the top of the head or anatomical landmark ID described below:
+
+<img width="600" alt="landmark" src="https://github.com/user-attachments/assets/98e4f463-5dc5-452f-b695-a67b539c211b" />
+
+
 NCICT matches the closest phantom based on age, sex, height, weight, and WED when those values are provided.
 
 NCICT automatically determines the dose target and phantom group from the input:
