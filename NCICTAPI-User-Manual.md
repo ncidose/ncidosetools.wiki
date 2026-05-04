@@ -18,40 +18,40 @@ Content-Type: application/json
 
 ## JSON Input
 
-The API accepts one JSON object per request. GUI Batch uses CSV format, but the calculation parameters are the same as the API JSON parameters. The input does not require a `dose_target`; NCICT infers it from `age` and `height`.
+The API accepts one JSON object per request. GUI Batch uses CSV format, but it uses the same calculation parameters as the API JSON input. A `dose_target` field is not required; NCICT infers the dose target from `age` and whether `height` is supplied.
 
-Recommended parameter order:
+Recommended key order for readability:
 
 ```text
 age, sex, height, weight, wed, start, end, kvp, tcm_strength, head_body, ctdivol, custom_ma
 ```
 
-parameter|required|definition
+Parameter|Required|Definition
 --|--|--
 `age`|yes|Patient age in years, or gestational age as week text: `8wk`, `10wk`, `15wk`, `20wk`, `25wk`, `30wk`, `35wk`, or `38wk`.
 `sex`|required for year-based age|Patient sex. Use `f` or `m`.
-`height`|optional|Patient height in cm. For week-based age, any supplied `height` value selects mother dose; blank height selects fetus dose.
-`weight`|optional|Patient weight in kg. Used for closest patient phantom matching when available.
-`wed`|optional|Water equivalent diameter in cm. Used for closest patient phantom matching when available.
+`height`|optional|Patient height in cm. For week-based age, supplying `height` selects mother dose; omitting `height` selects fetus dose.
+`weight`|optional|Patient weight in kg. Used for closest-phantom matching when available.
+`wed`|optional|Water equivalent diameter in cm. Used for closest-phantom matching when available.
 `start`|yes|Scan start location from the top of the head in cm, or an anatomical landmark ID from `1001` to `1010`.
 `end`|yes|Scan end location from the top of the head in cm, or an anatomical landmark ID from `1001` to `1010`.
 `kvp`|yes|Tube potential in kVp.
 `tcm_strength`|yes|Tube current modulation strength from `0` to `1`. Use `-1` when providing `custom_ma`.
-`head_body`|yes|CTDI phantom selection. Use `1` for 16-cm CTDI phantom and `2` for 32-cm CTDI phantom.
-`ctdivol`|yes|Volumetric CT dose index in mGy.
+`head_body`|yes|CTDI phantom type. Use `1` for the 16-cm CTDI phantom and `2` for the 32-cm CTDI phantom.
+`ctdivol`|yes|Volumetric CT dose index in mGy. Values must be greater than or equal to `0`.
 `custom_ma`|required when `tcm_strength = -1`|Array of slice-specific mA values. Each value must be greater than `0`.
 
 ## Phantom Selection Rules
 
 NCICT automatically determines the dose target and phantom group:
 
-case|input|selection
+Case|Input|Selection
 --|--|--
 1|`age` in years, `sex`|Patient dose using age/sex reference matching
 2|`age` in years, `sex`, `wed`|Patient dose using WED-based body size matching
 3|`age` in years, `sex`, `height`, `weight`|Patient dose using height/weight body size matching
-4|`age` in weeks, blank `height`|Fetus dose
-5|`age` in weeks, any `height` value|Mother dose
+4|`age` in weeks, omitted `height`|Fetus dose
+5|`age` in weeks, supplied `height`|Mother dose
 
 Age < 20 is treated as pediatric for patient dose. Age >= 20 is treated as adult.
 
@@ -74,7 +74,7 @@ For WED-based matching, NCICT uses the scan range to determine the anatomical re
 |AP|1006|1009|
 |CAP|1004|1009|
 
-NCICT then estimates a target body weight from WED using region-, age-, and sex-specific regression equations. A fixed target height is assigned from the age/sex group:
+For patients 5 years of age or older, NCICT estimates a target body weight from WED using region-, age-, and sex-specific regression equations. A fixed target height is assigned from the age/sex group. For patients younger than 5 years, NCICT uses fixed reference size targets for the newborn and 1-year phantom groups:
 
 |Group|Target height|
 |-----|-------------|
@@ -86,7 +86,7 @@ NCICT then estimates a target body weight from WED using region-, age-, and sex-
 |adult female|165 cm|
 |adult male|175 cm|
 
-The estimated target weight is limited to the available body size range, and NCICT selects the closest available size-dependent phantom within the same phantom group. The closest phantom is determined by minimizing:
+For the fixed pediatric groups, the target weights are 4 kg for age < 1 year and 10 kg for 1 <= age < 5 years. The estimated or fixed target weight is limited to the available body size range, and NCICT selects the closest available size-dependent phantom within the same phantom group. The closest phantom is selected by minimizing:
 
 ```text
 |target height - phantom height| + |target weight - phantom weight|
@@ -183,7 +183,7 @@ After landmark conversion, the scan range must satisfy:
 
 ## Example 5: Mother Dose
 
-Any supplied `height` value with week-based age selects mother dose. The pregnant phantom library uses a matched height of 164 cm.
+Supplying `height` with a week-based age selects mother dose. The pregnant phantom library uses a matched height of 164 cm.
 
 ```json
 {
@@ -221,12 +221,13 @@ When `tcm_strength` is `-1`, `custom_ma` is required.
 
 Successful responses return HTTP `200` and a JSON object containing inferred dose target, matched phantom information, and organ doses.
 
-metadata key|definition
+Metadata key|Definition
 --|--
 `dose_target`|Inferred dose target: `patient`, `fetus`, or `mother`.
 `age`|Patient age in years, or gestational age such as `38wk`.
 `sex`|Patient sex for patient dose.
 `phantom_group`|Matched phantom group.
+`matched_phantom_id`|Matched phantom library ID, such as `1050005` or `2050005`.
 `wed_cm`|Input WED in cm, or `-1` when WED was not provided.
 `matched_height_cm`|Matched phantom height in cm.
 `matched_weight_kg`|Matched phantom weight in kg for patient dose.
