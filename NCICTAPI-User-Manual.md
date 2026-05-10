@@ -1,20 +1,30 @@
-# NCICT API 4.20260502
+# NCICT API
 
-Endpoint:
+Current documented release: **4.20260502**
+
+NCICTAPI provides REST-style access to the NCICT4 CT organ dose calculation
+workflow. A client sends one JSON object to `/param`; the server matches the
+requested phantom, applies the scanner and scan-range parameters, calculates
+organ doses, and returns JSON output.
+
+Cloud endpoint:
 
 ```text
 POST https://ncict-xxxxx.xxxxx.xxx/param
 Content-Type: application/json
 ```
 
-*The domain name and cloud server will be configured once the commercial licensing agreement is executed.*
+*The production domain and cloud server are configured after the commercial
+licensing agreement is executed.*
 
-For local testing:
+Local Xojo debug endpoint:
 
 ```text
 POST http://localhost:8080/param
 Content-Type: application/json
 ```
+
+---
 
 ## JSON Input
 
@@ -98,7 +108,7 @@ If the scan range does not match one of the supported WED landmark ranges, NCICT
 
 `start` and `end` can be entered either as scan locations in cm or as anatomical landmark IDs, as shown below. If one value is a landmark ID, the other must also be a landmark ID.
 
-<img width="600" alt="Anatomical landmark IDs" src="images/ncict4/landmark.png" />
+<img src="images/ncict4/landmark.png" alt="Anatomical landmark IDs" width="600">
 
 Common protocol ranges can be entered using the following landmark ID pairs:
 

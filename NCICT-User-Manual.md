@@ -1,5 +1,7 @@
-# NCICT4.20260502
-**NCI Dosimetry System for Computed Tomography**
+# NCICT 4
+_**NCI Dosimetry System for Computed Tomography**_
+
+Current documented release: **4.20260502**
 
 ---
 
@@ -9,21 +11,27 @@ The **National Cancer Institute Dosimetry System for Computed Tomography (NCICT)
 
 NCICT is based on precalculated organ dose conversion coefficients derived from **Monte Carlo radiation transport simulations**, multiple **computational human phantom models**, and a **reference CT scanner framework**. The system supports **patient-specific dose calculations, population-based dose evaluation, and benchmarking**. It is not intended for clinical decision support.
 
-Organ dose calculations follow these steps:
-> 1. Define patient characteristics
-> 2. Enter scanner parameters
-> 3. Define scan coverage
-> 4. Review organ and effective dose output
-> 5. Run optional batch calculations
+---
+
+## Calculation Workflow
+
+| Step | Description |
+|---|---|
+| 1 | Define patient characteristics |
+| 2 | Enter scanner parameters |
+| 3 | Define scan coverage |
+| 4 | Review organ and effective dose output |
+| 5 | Optionally run multiple cases through Batch Calculation Mode |
 
 ---
 
 ## 1. Patient Characteristics
 
 NCICT includes three phantom libraries to support matching of patient anatomy and body dimensions:
-> 1. ICRP reference pediatric and adult phantoms (n=12)  
-> 2. Body size–dependent pediatric and adult phantoms (n=362)
-> 3. Pregnant women and fetal phantoms at 8, 10, 15, 20, 25, 30, 35, and 38 weeks of gestation  
+
+- ICRP reference pediatric and adult phantoms (n=12)
+- Body size-dependent pediatric and adult phantoms (n=362)
+- Pregnant women and fetal phantoms at 8, 10, 15, 20, 25, 30, 35, and 38 weeks of gestation
 
 ### 1.1 Age-based selection: ICRP reference phantoms
 
@@ -49,29 +57,29 @@ The ICRP reference height and weight pairs used by NCICT are:
 
 If a patient's age falls between reference groups, users may perform external dose interpolation or select the nearest reference age group.
 
-<img width="300" alt="ICRP reference phantom selection" src="images/ncict4/ncict4-icrp.png" />
+<img src="images/ncict4/ncict4-icrp.png" alt="ICRP reference phantom selection" width="300">
 
 ### 1.2 Height- and weight-based selection: size-dependent phantom library
 
 When patient height and weight are available, users may specify body size directly within the pediatric or adult phantom libraries. This approach maps the patient's body size to the closest matching size-dependent phantom. Phantom height and weight can be adjusted using the up/down arrow keys.
 
-<img width="300" alt="Height and weight input fields" src="images/ncict4/ncict4-size.png" />
+<img src="images/ncict4/ncict4-size.png" alt="Height and weight input fields" width="300">
 
 Alternatively, users can click the **"Phantom Height Weight Map"** button to access an interactive size map. Red cells represent available height/weight combinations, and the selected cell is highlighted; clicking a cell updates the selection in the main panel.
 
-<img width="600" alt="Phantom height and weight map" src="images/ncict4/ncict4-phantommap.png" />
+<img src="images/ncict4/ncict4-phantommap.png" alt="Phantom height and weight map" width="600">
 
 ### 1.3 Fetus models
 
 When fetal organ doses are of interest, users can select the **"Fetus"** tab and specify fetal age (8–38 weeks). Fetal anatomy is shown in color, while maternal anatomy is grayed out in the phantom display. Because fetal age may not directly correspond to maternal abdominal diameter, the maximum **maternal abdominal diameter (cm)**, which is commonly measured during prenatal visits, is also displayed to help select the most appropriate pregnancy phantom.
 
-<img width="300" alt="Fetus phantom selection" src="images/ncict4/ncict4-fetus.png" />
+<img src="images/ncict4/ncict4-fetus.png" alt="Fetus phantom selection" width="300">
 
 ### 1.4 Pregnant women phantoms
 
 When maternal organ doses are of interest, fetal age (or maternal abdominal diameter) can be selected under the **"Mother"** tab. Maternal anatomy is shown in color, while fetal anatomy is grayed out in the phantom display.
 
-<img width="300" alt="Mother phantom selection" src="images/ncict4/ncict4-mother.png" />
+<img src="images/ncict4/ncict4-mother.png" alt="Mother phantom selection" width="300">
 
 ---
 
@@ -83,7 +91,7 @@ Two scanner parameter scenarios are supported.
 
 When CTDI<sub>vol</sub> is not available, it can be reconstructed from the scanner model, tube potential (kVp), tube current (mA), rotation time (sec), pitch, and total collimation (mm). CTDI<sub>vol</sub> (mGy) is automatically calculated using a built-in normalized CTDI<sub>w</sub> (mGy/mAs) library for over 160 scanner models. Additional scanner models are being added to the library through CTDI surveys.
 
-<img width="300" alt="Scanner information panel with calculated CTDIvol" src="images/ncict4/gui_scanner_information.png" />
+<img src="images/ncict4/gui_scanner_information.png" alt="Scanner information panel with calculated CTDIvol" width="300">
 
 A generic longitudinal tube current modulation (TCM) model is implemented for illustrative purposes. It is not vendor-specific. TCM strength ranges from 0 (no modulation) to 1 (maximum modulation). The modulated current profile is displayed next to the phantom panel.
 
@@ -91,14 +99,14 @@ A generic longitudinal tube current modulation (TCM) model is implemented for il
 
 Users may directly enter CTDI<sub>vol</sub> and select the CTDI phantom type (head CTDI phantom with 16 cm diameter or body CTDI phantom with 32 cm diameter). This value **overrides** all other scanner parameters. NCICT uses a scanner-independent organ dose calculation algorithm, so CTDI<sub>vol</sub> drives organ dose estimation even when a specific scanner model is not listed.
 
-<img width="300" alt="Scanner information panel with CTDIvol input" src="images/ncict4/gui_scanner_ctdivol.png" />
+<img src="images/ncict4/gui_scanner_ctdivol.png" alt="Scanner information panel with CTDIvol input" width="300">
 
 ### 2.3 CT-related Dose Metrics
 
 - **DLP** is calculated from CTDI<sub>vol</sub> and scan length
 - **SSDE** is calculated using regression equations based on WED
 
-<img width="300" alt="CT dose metric outputs" src="images/ncict4/gui_dose_metrics.png" />
+<img src="images/ncict4/gui_dose_metrics.png" alt="CT dose metric outputs" width="300">
 
 ---
 
@@ -110,8 +118,8 @@ Scan coverage can be defined:
 - using the up/down arrow keys in the text fields
 - using predefined protocols
 
-<img width="600" alt="Phantom display with scan coverage box" src="images/ncict4/ncict4-size.png" /><br>
-<img width="600" alt="Scan coverage controls" src="images/ncict4/gui_scan_coverage_controls.png" />
+<img src="images/ncict4/ncict4-size.png" alt="Phantom display with scan coverage box" width="600"><br>
+<img src="images/ncict4/gui_scan_coverage_controls.png" alt="Scan coverage controls" width="600">
 
 ---
 
@@ -121,7 +129,7 @@ NCICT reports organ absorbed dose (mGy) and effective dose (mSv). Results are in
 
 Detailed cardiac substructure doses are available when size-dependent phantoms are selected.
 
-<img height="600" alt="Organ dose output table" src="images/ncict4/gui_organ_dose_output.png" /><br>
+<img src="images/ncict4/gui_organ_dose_output.png" alt="Organ dose output table" width="300"><br>
 
 ### Cardiac Substructure Acronyms
 
@@ -222,7 +230,7 @@ If the scan range does not match one of the supported WED landmark ranges, NCICT
 
 Scan start and end locations can be specified either as distances from the top of the head in cm or as anatomical landmark IDs. If a landmark ID is used for one boundary, a landmark ID should also be used for the other boundary.
 
-<img width="500" alt="Anatomical landmark IDs" src="images/ncict4/landmark.png" />
+<img src="images/ncict4/landmark.png" alt="Anatomical landmark IDs" width="600">
 
 Common protocol ranges can be entered using the following landmark ID pairs:
 

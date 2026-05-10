@@ -1,24 +1,32 @@
-## NCIRF API
+# NCIRF API
 
 Current documented release: **4.20260510**
 
-NCIRFAPI provides REST-style access to the NCIRF4 batch calculation workflow. A client sends one JSON object to `/param`; the server prepares the matching NCIRF4 phantom, runs GEANT4, parses the tally output, and returns organ dose and uncertainty values as JSON.
+NCIRFAPI provides REST-style access to the NCIRF4 batch calculation workflow. A
+client sends one JSON object to `/param`; the server prepares the matching
+NCIRF4 phantom, runs GEANT4, parses the tally output, and returns organ dose
+and uncertainty values as JSON.
+
+Cloud endpoint:
+
+```text
+POST https://<server-domain>/param
+Content-Type: application/json
+```
+
+*The production domain and cloud server are configured after the commercial
+licensing agreement is executed.*
 
 Local Xojo debug endpoint:
 
 ```text
-http://localhost:8080/param
+POST http://localhost:8080/param
+Content-Type: application/json
 ```
 
-Standalone/cloud endpoint:
+---
 
-```text
-https://<server-domain>/param
-```
-
-*The production domain and cloud server are configured after the commercial licensing agreement is executed.*
-
-### Health check
+## Health Check
 
 ```http
 GET http://localhost:8080/health
@@ -30,11 +38,11 @@ A healthy local debug server returns:
 {"ok": true, "service": "ncirf4api"}
 ```
 
-### JSON input
+## JSON Input
 
 The API uses the same parameter names as the NCIRF4 unified batch input. Field names are case-sensitive, but common lower-case aliases are also accepted.
 
-parameter | required | definition
+Parameter | Required | Definition
 --|--|--
 `ID` | no | Patient or case identifier returned as `patient_id` when provided
 `PhtLib` | yes | Phantom library: `1` arm raised reference, `2` arm lowered reference, `3` arm rotated reference, `4` size-dependent, `5` pregnant
@@ -59,15 +67,15 @@ parameter | required | definition
 
 Supported aliases include `id`, `phantom_library`, `age`, `sex`, `height_cm`, `weight_kg`, `kvp`, `hvl`, `sid`, `field_width_cm`, `field_height_cm`, `dap_gy_cm2`, `ppa`, `psa`, `iso_x`, `iso_y`, `iso_z`, `table_thickness_cm`, `history`, and `threads`.
 
-### Phantom library behavior
+## Phantom Library Behavior
 
-`PhtLib` | behavior
+`PhtLib` | Behavior
 --|--
 `1`, `2`, `3` | Uses the reference phantom library. `Age` is snapped to the nearest supported reference age group. `Sex` selects female or male reference phantom.
 `4` | Uses the size-dependent phantom library. `Age` and `Sex` determine pediatric/adult and female/male group; `HT` and `WT` are matched to the nearest available phantom grid.
 `5` | Uses pregnant phantoms. `Age` must be one of `8wk`, `10wk`, `15wk`, `20wk`, `25wk`, `30wk`, `35wk`, or `38wk`.
 
-### Example: size-dependent phantom
+## Example: Size-Dependent Phantom
 
 ```http
 POST http://localhost:8080/param
@@ -97,7 +105,7 @@ Content-Type: application/json
 }
 ```
 
-### Example: pregnant phantom
+## Example: Pregnant Phantom
 
 ```http
 POST http://localhost:8080/param
@@ -126,7 +134,7 @@ Content-Type: application/json
 
 Additional ready-to-run examples are provided in `ncirf4api_test.http`.
 
-### JSON output
+## JSON Output
 
 Successful responses have this structure:
 
@@ -159,9 +167,9 @@ Successful responses have this structure:
 
 `dose` contains organ doses in mGy, except `effective_dose_mSv`, which is in mSv. `error_percent` contains the corresponding relative uncertainty in percent.
 
-### Output keys
+## Output Keys
 
-key | organ/tissue
+Key | Organ/tissue
 --|--
 `brain` | Brain
 `pituitary_gland` | Pituitary gland
@@ -197,7 +205,7 @@ key | organ/tissue
 `shallow_marrow` | Shallow marrow
 `effective_dose_mSv` | Effective dose
 
-### Error output
+## Error Output
 
 Invalid input returns `ok: false`, an HTTP error status, and an explanatory `error` string.
 
@@ -209,11 +217,11 @@ Invalid input returns `ok: false`, an HTTP error status, and an explanatory `err
 }
 ```
 
-### Monte Carlo history and threads
+## Monte Carlo History and Threads
 
 More histories generally increase calculation time and reduce statistical uncertainty.
 
-recommended history | organs of interest
+Recommended history | Organs of interest
 --|--
 10<sup>5</sup> | Peak skin dose
 10<sup>6</sup> | Organs within the beam field
