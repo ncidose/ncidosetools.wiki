@@ -1,7 +1,9 @@
 # NCIRF 4
 _**NCI Dosimetry System for Radiography and Fluoroscopy**_
 
-[Screenshot placeholder: NCIRF 4 main window overview]
+Current documented release: **4.20260510**
+
+<img src="images/ncirf4-main-window.png" alt="NCIRF 4 main window overview" width="600">
 
 ---
 
@@ -64,7 +66,7 @@ Reference height and weight are displayed automatically and are not editable.
 For ages that fall between reference groups, users may select the nearest
 reference age group or perform external interpolation as needed.
 
-[Screenshot placeholder: Reference phantom selection panel]
+<img src="images/reference-phantom-selection.png" alt="Reference phantom selection panel" width="300">
 
 ### Size-Dependent Phantoms
 
@@ -84,16 +86,21 @@ Users select size-dependent phantoms by entering or adjusting:
 
 NCIRF 4 automatically matches the entered height and weight to the nearest
 available phantom grid point. Height and weight bins can be adjusted with the
-cursor up/down keys. Users may also select a phantom by clicking the
-height-weight phantom map.
+cursor up/down keys. Users may also select a phantom by clicking an available
+cell in the height-weight phantom map.
+
+The height-weight phantom map displays available size-dependent phantoms as
+blue cells and highlights the currently selected phantom cell. Clicking an
+available cell updates the height and weight fields and refreshes the phantom
+views. Cells without an available phantom are ignored.
 
 Selection of the correct pediatric/adult and sex group is important for active
 and shallow marrow dose calculations, because those calculations use
 age-dependent dose response functions.
 
-[Screenshot placeholder: Size-dependent phantom selection panel]
+<img src="images/size-phantom-selection.png" alt="Size-dependent phantom selection panel" width="300">
 
-[Screenshot placeholder: Size-dependent height-weight phantom map]
+<img src="images/height-weight-map.png" alt="Size-dependent height-weight phantom map" width="600">
 
 ### Pregnant Phantoms
 
@@ -110,7 +117,7 @@ Pregnant phantoms are selected by gestational age. Available fetal ages are:
 
 When using pregnant phantoms, height and weight are not used.
 
-[Screenshot placeholder: Pregnant phantom selection panel]
+<img src="images/pregnant-phantom-selection.png" alt="Pregnant phantom selection panel" width="300">
 
 ---
 
@@ -129,7 +136,7 @@ Additional beam parameters include:
 DAP is required to scale Monte Carlo output to absolute absorbed organ dose.
 NCIRF 4 automatically selects the appropriate dose response function (DRF).
 
-[Screenshot placeholder: X-ray beam input panel]
+<img src="images/xray-beam-data.png" alt="X-ray beam input panel" width="300">
 
 ---
 
@@ -158,7 +165,7 @@ Users also define:
 - Isocenter X, Y, and Z
 - Table thickness
 
-[Screenshot placeholder: Beam geometry and angle control panel]
+<img src="images/beam-geometry-controls.png" alt="Beam geometry and angle control panel" width="300">
 
 ---
 
@@ -173,10 +180,21 @@ These views show:
 - X-ray source direction
 - Table position and thickness
 
-The field box can be moved by mouse drag. Phantom picture resolution has been
-improved in NCIRF 4 for clearer visual feedback.
+The field box can be moved by mouse drag. Users may drag inside the field box
+or click and drag the field center directly.
 
-[Screenshot placeholder: Phantom views with draggable field box]
+In the top, frontal, and lateral phantom views, the field box can also be
+resized by dragging a box edge. The field center remains fixed during resizing:
+dragging the upper edge changes the lower edge symmetrically, and dragging the
+left or right edge changes the opposite edge symmetrically. The corresponding
+Field Width and Field Height input values are updated automatically. Because
+field width and height are defined on the beam-normal plane toward the source,
+the displayed resize behavior accounts for the current PPA and PSA projection.
+
+Phantom picture resolution has been improved in NCIRF 4 for clearer visual
+feedback.
+
+<img src="images/phantom-beam-geometry-views.png" alt="Phantom views with draggable field box" width="600">
 
 ---
 
@@ -193,10 +211,16 @@ GEANT4 simulations run in the background. NCIRF 4 includes:
 - Stop button for dose calculation
 - Faster backend calculation and UI update behavior
 
+During the initial GEANT4 setup period, such as phantom and transport
+preparation before event progress text is available, the main GUI progress bar
+displays `Preparing Monte Carlo...`. After GEANT4 begins reporting transport
+progress, the progress bar switches to percent values such as `10%`, `20%`, and
+so on until the calculation reaches `100%`.
+
 Thread count should generally be selected based on available CPU cores and the
 desired balance between speed and system responsiveness.
 
-[Screenshot placeholder: Monte Carlo progress bar and stop button]
+<img src="images/monte-carlo-progress.png" alt="Monte Carlo progress bar and stop button" width="600">
 
 ---
 
@@ -215,7 +239,7 @@ scanning.
 Effective dose is calculated using tissue weighting factors defined in
 **ICRP Publication 103**.
 
-[Screenshot placeholder: Main GUI dose and error output table]
+<img src="images/dose-output-table.png" alt="Main GUI dose and error output table" width="300">
 
 ---
 
@@ -224,7 +248,7 @@ Effective dose is calculated using tissue weighting factors defined in
 NCIRF 4 uses a single unified **Batch Manager** for reference, size-dependent,
 and pregnant phantom calculations.
 
-[Screenshot placeholder: Unified Batch Manager window]
+<img src="images/batch-manager.png" alt="Unified Batch Manager window" width="600">
 
 ### Batch Manager Columns
 
@@ -298,11 +322,28 @@ Batch Manager cells can be edited directly. When a row value changes, NCIRF
 normalizes the phantom-related fields and reflects the selected row in the main
 GUI.
 
+Stored dose and error results are cleared only when an editable input value
+actually changes. Clicking into a cell or selecting a row without changing the
+value does not reset the stored result or progress.
+
 Examples:
 
 - Editing `PhtLib`, `Age`, or `Sex` updates the selected phantom.
 - Editing `HT` or `WT` for a size-dependent phantom snaps to the nearest phantom.
 - Editing reference or pregnant rows clears unused height and weight fields.
+
+### Sending Main GUI Settings to Batch Manager
+
+The main GUI can send the current setup to Batch Manager.
+
+If the main GUI does not contain a completed dose calculation result, NCIRF adds
+the row as input only and sets `Progress` to `0%`.
+
+If the main GUI contains a completed dose calculation result, NCIRF adds the row
+with `Progress` set to `100%` and stores the current dose and error results in
+the Batch Manager background result arrays. The stored results are not displayed
+as extra visible Batch Manager cells, but they are available when the completed
+row is selected and are included when the batch file is saved.
 
 ### Running Batch Calculations
 
@@ -312,6 +353,10 @@ Use the `Run` checkbox to select rows for calculation. `Select All` and
 During batch calculation:
 
 - The active row progress is shown in the `Progress` column.
+- The main GUI progress bar displays `Preparing Monte Carlo...` while the
+  active batch row is preparing GEANT4 transport.
+- After GEANT4 transport progress begins, the main GUI progress bar switches to
+  percent values and the active batch row `Progress` column is updated.
 - Completed rows remain at `100%`.
 - Dose and error results are stored internally.
 - When a completed row is selected, its stored dose and error results are shown
@@ -340,13 +385,15 @@ Error columns use the prefix `Error`, such as:
 - Error Thyroid
 - Error Effective dose
 
-Rows that have not completed are saved with blank progress/result fields.
+Rows that have not completed are saved with `0%` progress and blank result
+fields. Completed rows are saved with `100%` progress and their stored dose and
+error result fields.
 
 `Load Batch` restores input parameters into Batch Manager. If the CSV contains
 completed results, NCIRF loads those results internally and displays them in the
 main GUI when the completed row is selected.
 
-[Screenshot placeholder: Saved Batch CSV showing input, Progress, Dose columns, and Error columns]
+<img src="images/saved-batch-csv.png" alt="Saved Batch CSV showing input and Progress columns" width="600">
 
 ### MCNP Input Generation
 
