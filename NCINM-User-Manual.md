@@ -1,167 +1,179 @@
-# NCINM 2.0  
-**_NCI Dosimetry System for Nuclear Medicine_**
+# NCINM 3
+_**NCI Dosimetry System for Nuclear Medicine**_
 
-![NCINM overview](https://github.com/user-attachments/assets/8f3baacb-6cca-4472-aaa4-6c74824dfdcc)
+Current documented release: **NCINM3.20260501**
+
+[Screenshot placeholder: NCINM3 main window overview]
 
 ---
 
 ## Introduction
 
-The **National Cancer Institute Dosimetry System for Nuclear Medicine (NCINM)** is a
-**reference-grade internal dosimetry system** developed by the National Cancer Institute
-(NCI) for estimating organ absorbed doses and effective dose associated with nuclear
-medicine procedures.
+The **National Cancer Institute Dosimetry System for Nuclear Medicine (NCINM)**
+is a reference internal dosimetry program developed by the National Cancer
+Institute (NCI) for estimating organ absorbed doses and effective dose from
+nuclear medicine procedures.
 
-NCINM is based on an extensive library of **S values** (absorbed dose per unit
-administered activity), pre-calculated using **Monte Carlo radiation transport
-simulations** for up to **70 source regions** and **60 target regions** across multiple
-**computational human phantom models**. The system supports
-**population-based dose evaluation, benchmarking, and regulatory-facing analyses**.
-
-Organ dose calculations are performed using the following inputs:
-- Patient characteristics  
-- Radionuclide or radiopharmaceutical  
-- Administered activity  
-- Biokinetic data  
-
-> **Intended use**  
-> NCINM is intended for reference internal dose estimation and comparative analyses.  
-> It is **not intended** for patient-specific clinical decision making or real-time
-> individualized dosimetry.
+NCINM3 uses pre-calculated S values and predefined biokinetic data to calculate
+organ doses for selected computational human phantoms. It supports
+population-based dose evaluation, benchmarking, and research workflows. It is
+not intended for patient-specific clinical decision support.
 
 ---
 
-## Calculation Workflow (Overview)
+## Calculation Workflow
 
 | Step | Description |
 |---|---|
-| 1 | Select phantom library and reference age |
-| 2 | Select radionuclide or radiopharmaceutical |
+| 1 | Select the phantom library, sex, and age group |
+| 2 | Select a radionuclide or radiopharmaceutical |
 | 3 | Enter administered activity |
-| 4 | Define biokinetic data (if required) |
-| 5 | Review organ dose output |
+| 4 | Review or edit the source-region table |
+| 5 | Review the target-organ dose output table |
+| 6 | Optionally select source-region rows and click **Export S Values** |
 
 ---
 
-## 1. Patient Characteristics
+## 1. Phantom Selection
 
-Users first select the phantom library used for dose calculations.
+NCINM3 supports two phantom libraries:
 
-In **NCINM 2.0**, two phantom libraries are available:
-- **UF/NCI reference-size phantoms**
-- **ICRP reference voxel phantoms**
+- **NCI phantoms**
+- **ICRP phantoms**
 
-For both libraries, the following **reference age groups** are available:
-- Newborn  
-- 1, 5, 10, or 15 years  
-- Adult (assumed ≥20 years)
+Each library has its own tab. Select the desired phantom library first, then
+choose the patient's sex and age group.
 
-If a patient’s age falls between reference groups, users may interpolate organ doses
-or select the nearest reference age group.
+The age radio-button captions shown in the GUI are:
 
-<details>
-<summary><em>View phantom library and age selection</em></summary>
+- 0
+- 1
+- 5
+- 10
+- 15
+- 35
 
-![UF/NCI phantom selection](https://user-images.githubusercontent.com/22055904/232151547-a50fdc49-c572-4b78-8726-11cac8ee4804.png)
-![ICRP phantom selection](https://user-images.githubusercontent.com/22055904/232151493-3681a4f5-833d-436c-8d03-e1c00f8c8bd0.png)
+The 35-year selection corresponds to the adult phantom.
 
-</details>
+The phantom display updates automatically when the phantom library, sex, or age
+selection is changed.
+
+[Screenshot placeholder: NCI phantom tab with sex and age controls]
+
+[Screenshot placeholder: ICRP phantom tab with sex and age controls]
 
 ---
 
-## 2. Radionuclides and Radiopharmaceuticals
+## 2. Radionuclides And Radiopharmaceuticals
 
-Two calculation pathways are supported.
+NCINM3 provides two calculation pathways.
 
-### Radionuclide-based calculation
+### 2.1 Radionuclide Tab
 
-When biokinetic data are available, users may select the radionuclide under the
-**Radionuclide** tab. Approximately **300 radionuclides** commonly used in nuclear
-medicine procedures are included.
+Use the **Radionuclide** tab when source-region residence times or cumulated
+activities are known and will be entered manually.
 
-<details>
-<summary><em>View radionuclide selection</em></summary>
+Select the radionuclide from the popup menu, then enter source-region residence
+times or cumulated activities in the source-region table.
 
-![Radionuclide selection](https://user-images.githubusercontent.com/22055904/232152579-8e9931d9-315a-4b9b-880b-311ccd9ebf05.png)
+[Screenshot placeholder: Radionuclide tab and popup menu]
 
-</details>
+### 2.2 Radiopharmaceutical Tab
 
-### Radiopharmaceutical-based calculation
+Use the **Radiopharmaceutical** tab when predefined biokinetic data should be
+loaded automatically.
 
-When biokinetic data are unavailable, users may select a compound under the
-**Radiopharmaceutical** tab, which applies predefined biokinetic models.
+When a radiopharmaceutical is selected, NCINM3 identifies the matching
+radionuclide from the leading radionuclide name in the radiopharmaceutical text
+and automatically loads the corresponding source-region residence-time data.
 
-<details>
-<summary><em>View radiopharmaceutical selection</em></summary>
-
-![Radiopharmaceutical selection](https://user-images.githubusercontent.com/22055904/232152626-2fb10460-bc75-4fd6-9a27-6f7c5265a4c9.png)
-
-</details>
+[Screenshot placeholder: Radiopharmaceutical tab and popup menu]
 
 ---
 
 ## 3. Administered Activity
 
-Users enter the administered activity in **MBq or mCi**
-(default value: **3700 MBq**). Values entered in either unit are automatically
-converted to the other.
+Administered activity can be entered in **MBq** or **mCi**. The two fields are
+linked:
 
-- For **Radiopharmaceutical-based** calculations, organ doses are computed
-  immediately after activity entry.  
-- For **Radionuclide-based** calculations, biokinetic data must also be provided.
+- Entering MBq and pressing Enter updates mCi using `1 mCi = 37 MBq`
+- Entering mCi and pressing Enter updates MBq
 
-<details>
-<summary><em>View administered activity input</em></summary>
+The default activity is:
 
-![Administered activity input](https://user-images.githubusercontent.com/22055904/232154658-6bb2bda9-b294-4ced-996e-c890bbdbf490.png)
+| Unit | Default |
+|---|---:|
+| MBq | 3700 |
+| mCi | 100 |
 
-</details>
-
----
-
-## 4. Biokinetic Data
-
-For radionuclide-based calculations, users enter biokinetic data for the source
-regions.
-
-- Entering **residence time (h)** automatically computes
-  **cumulated activity (MBq·s)**  
-- Entering cumulated activity computes residence time  
-- Radiopharmaceutical-based calculations populate residence times automatically  
-
-Users may export S values for independent dose calculations using
-**Export S Values**, which generates a CSV file.
-
-<details>
-<summary><em>View biokinetic data entry</em></summary>
-
-![Biokinetic data entry](https://user-images.githubusercontent.com/22055904/232153721-46d4602f-3b16-42d4-895e-e1eeced6ebea.png)
-
-</details>
+[Screenshot placeholder: Administered activity inputs]
 
 ---
 
-## 5. Dose Output
+## 4. Source-Region Biokinetic Data
 
-The **OUTPUT PANEL** reports:
-- Target regions  
-- Organ mass (g)  
-- Absorbed dose  
-- Absorbed dose per administered activity (mGy/MBq)  
+The source-region table has column headers:
 
-Absorbed doses are automatically copied to the clipboard and may be copied in bulk
-for external use.
+| Column | Purpose |
+|---|---|
+| Source | Source organ or region |
+| Resid Time h | Residence time in hours |
+| Cum Act MBq-s | Cumulated activity in MBq-s |
 
-<details>
-<summary><em>View dose output panel</em></summary>
+For radionuclide-based calculations, users enter residence time or cumulated
+activity manually. NCINM3 converts between them using:
 
-![Dose output panel](https://user-images.githubusercontent.com/22055904/232156206-bd14c0d4-d756-4db8-aac8-2739e9e75b9e.png)
+```text
+cumulated activity (MBq-s) = administered activity (MBq) x residence time (h) x 3600
+```
 
-</details>
+For radiopharmaceutical-based calculations, source-region residence times are
+loaded automatically after the radiopharmaceutical is selected.
+
+Rows with non-zero residence time are shaded automatically. If the residence
+time is changed back to zero, the row returns to the default background.
+
+For S-value export, select one or more source-region rows in this table. There
+is no separate S-value export column.
+
+[Screenshot placeholder: Source-region table with shaded non-zero rows]
 
 ---
 
-## Initialize Parameters
+## 5. Target-Organ Dose Output
 
-Selecting **Initialize Parameters** resets the administered activity, residence
-times, and organ doses to zero.
+The target-region output table has column headers:
+
+| Column | Purpose |
+|---|---|
+| Target | Target organ or tissue |
+| Mass g | Target-organ mass in grams |
+| Dose mGy | Absorbed dose in mGy |
+| Dose/Act mGy/MBq | Absorbed dose per administered activity |
+
+NCINM3 calculates dose from S values, administered activity, and source-region
+residence time. Effective dose is reported in the final row.
+
+[Screenshot placeholder: Target-organ dose output table]
+
+---
+
+## 6. Export S Values
+
+To export S values:
+
+1. Select one or more source-region rows in the source-region table.
+2. Click **Export S Values**.
+3. Save the generated CSV file.
+
+The exported file contains S values in `mGy/MBq-s` for the selected source
+regions and the currently selected phantom. The CSV columns are `Source Region`,
+`Target Region`, and `S Value (mGy/MBq-s)`.
+
+---
+
+## 7. Clear Tables
+
+Click **Clear Tables** to reset administered activity to the default values,
+clear source-region residence times and cumulated activities, clear dose output,
+and refresh the phantom display.

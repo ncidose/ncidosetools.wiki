@@ -1,87 +1,252 @@
-## NCINM API
-https://ncinm-xxxxx.xxxxx.xxx/param
+# NCINM API
 
-*The domain name and cloud server will be configured once the commercial licensing agreement is executed.
+Current documented release: **NCINM3.20260501**
 
-### JSON input
+NCINMAPI provides REST-style access to the NCINM3 radiopharmaceutical dose
+calculation workflow. A client sends one JSON object to `/param`; the server
+matches the requested phantom and radiopharmaceutical, calculates organ doses,
+and returns JSON output.
 
-parameter|definition
+Cloud endpoint:
+
+```text
+POST https://ncinm-xxxxx.xxxxx.xxx/param
+Content-Type: application/json
+```
+
+*The production domain and cloud server are configured after the commercial
+licensing agreement is executed.*
+
+Local Xojo debug endpoint:
+
+```text
+POST http://localhost:8080/param
+Content-Type: application/json
+```
+
+Ready-to-run local examples are provided in:
+
+```text
+_ncinm3api_test.http
+```
+
+---
+
+## JSON Input
+
+The API accepts one JSON object per request.
+
+Parameter | Required | Definition
+--|--|--
+`phantom_library` | yes | Phantom library. Use `1` for NCI phantoms and `2` for ICRP phantoms.
+`sex` | yes | Patient sex. Use `1`, `f`, or `female` for female; use `2`, `m`, or `male` for male.
+`age` | yes | Patient age in years. Any non-negative numeric age is accepted and matched to the nearest available age phantom.
+`radiopharmaceutical` | yes | Radiopharmaceutical ID, exact library name, or clinical-style text such as `F-18 FDG` or `Tc-99m MDP`.
+`administered_activity_mbq` | yes | Administered activity in MBq. Must be greater than zero.
+
+Supported aliases:
+
+| Canonical parameter | Accepted aliases |
+|---|---|
+| `phantom_library` | `phantomLibrary`, `PhtLib`, `phtlib`, `phantom` |
+| `sex` | `Sex`, `gender`, `Gender` |
+| `age` | `Age`, `patient_age`, `patientAge` |
+| `radiopharmaceutical` | `radiopharmaceutical_id`, `Radiopharmaceutical`, `radiopharmaceutical_name`, `radiopharmaceuticalName`, `clinical_radiopharmaceutical`, `clinicalRadiopharmaceutical`, `rpharm`, `RPharm` |
+| `administered_activity_mbq` | `activity_mbq`, `activity`, `MBq`, `mbq` |
+
+---
+
+## Phantom Matching
+
+The API maps patient age to the nearest available NCINM3 age group:
+
+Input age | Matched phantom age | `age_group`
+--|--|--:
+`0 <= age < 0.5` | 0 year | 0
+`0.5 <= age < 3` | 1 year | 1
+`3 <= age < 7.5` | 5 years | 2
+`7.5 <= age < 12.5` | 10 years | 3
+`12.5 <= age < 18` | 15 years | 4
+`age >= 18` | Adult | 5
+
+The response reports the matched age group and phantom index. In API input and
+output, `sex = 1` is female and `sex = 2` is male.
+
+---
+
+## Radiopharmaceutical Matching
+
+The API can accept either a library ID or clinical-style text.
+
+Matching is performed in this order:
+
+1. Numeric ID match, when `radiopharmaceutical` contains only an ID.
+2. Exact text match against the available radiopharmaceutical names.
+3. Fuzzy text match against the available radiopharmaceutical names.
+
+The fuzzy matcher normalizes radionuclide notation before matching. Examples:
+
+Input notation | Normalized notation
 --|--
-|phantom group|1=NCI phantoms, 2=ICRP phantoms|
-|gender|1=female,2=male|
-|age|patient's age|
-|radiopharmaceutical|ID of radiopharmaceuticals 1-137, refer to [ncinm_radiopharmaceuticals.xlsx](ncinm_radiopharmaceuticals.xlsx)|
-|activity|administered activity in MBq|
+`18F`, `F18`, `18 F`, `F-18` | `F-18`
+`99mTc`, `Tc99m`, `Tc-99m` | `Tc-99m`
+`I123`, `123I`, `I-123` | `I-123`
+`201Tl`, `Tl201`, `Tl-201` | `Tl-201`
 
-### Example input
-[2,1,8,20,200]
+Fuzzy matching stays within the same radionuclide when a radionuclide is
+provided. If no radiopharmaceutical with that radionuclide is available, the API
+returns an error instead of matching to a different radionuclide.
 
-parameter|what is means
+The response includes both the original submitted text and the matched library
+entry so vendors can audit automatic matches.
+
+---
+
+## Example 1: Clinical-Style Radiopharmaceutical Name
+
+```json
+{
+  "phantom_library": 2,
+  "sex": "female",
+  "age": 58,
+  "radiopharmaceutical": "F-18 FDG",
+  "administered_activity_mbq": 200
+}
+```
+
+---
+
+## Example 2: Alternate Radionuclide Notation
+
+```json
+{
+  "PhtLib": 1,
+  "Sex": "m",
+  "Age": 42,
+  "Radiopharmaceutical": "Tc99m MDP bone scan",
+  "MBq": 740
+}
+```
+
+---
+
+## Example 3: Library ID
+
+```json
+{
+  "phantom_library": 2,
+  "sex": 1,
+  "age": 8,
+  "radiopharmaceutical": "20",
+  "administered_activity_mbq": 200
+}
+```
+
+---
+
+## JSON Output
+
+Successful responses return HTTP `200` and a JSON object.
+
+Top-level key | Definition
 --|--
-|1|ICRP phantom library selected for dose calculations|
-|1|patient's gender is female|
-|8|patient is 8 years old|
-|20|radiopharmaceutical is F-18-fluoro-2-deoxy-D-glucose (FDG) (ICRP 128)|
-|200|200 MBq is administered|
+`ok` | `true` for successful calculations.
+`input` | Parsed and resolved input values used for calculation.
+`phantom_age_match` | Original age, matched phantom age, age group, phantom index, and matching method.
+`radiopharmaceutical_match` | Original text, normalized text, matched ID, matched library name, matched radionuclide, method, score, and optional warning.
+`dose_mGy` | Organ absorbed doses in mGy. `effective_dose_mSv` is reported in mSv.
 
-### JSON output
-organ doses (mGy) for the following target organs/tissues
+Example response structure:
 
-serial number|target organ name
---|--
-|1|Adipose                  
-|2|Adrenal                  
-|3|Adrenal L                 
-|4|Adrenal R                 
-|5|Basal cells of bronchi          
-|6|Brain                   
-|7|Breast adipose              
-|8|Breast glandular             
-|9|Colon                   
-|10|Colon W L                 
-|11|Colon W R                 
-|12|ET region                 
-|13|Gall bladder W              
-|14|Gonads                  
-|15|Heart W                  
-|16|Kidney                  
-|17|Kidney C+M+P R             
-|18|Kidney C+M+P L             
-|19|Kidney cortex L             
-|20|Kidney cortex R             
-|21|Kidney medulla L             
-|22|Kidney medulla R             
-|23|Kidney pelvis L             
-|24|Kidney pelvis R             
-|25|Lenses of eye               
-|26|Liver                   
-|27|Lung                   
-|28|Lung L                  
-|29|Lung R                  
-|30|Lymph nodes ET
-|31|Lymph nodes but ET&Th    
-|32|Lymph nodes thoracic      
-|33|Muscle                  
-|34|Nasal passage Ant
-|35|Nasal passage Post+pharynx     
-|36|Oesophagus                
-|37|Oral mucosa                
-|38|Pancreas                 
-|39|Pituitary gland              
-|40|Prostate or Uterus            
-|41|Salivary glands              
-|42|Sigmoid+rectum W            
-|43|Skin                   
-|44|Small intestine W             
-|45|Spinal cord                
-|46|Spleen                  
-|47|Stomach W                 
-|48|Thymus                  
-|49|Thyroid                  
-|50|Tongue                  
-|51|Tonsils                  
-|52|Ureters                  
-|53|Urinary bladder W             
-|54|Active Marrow
-|55|Shallow Marrow
-|56|Effective dose (mSv)|
+```json
+{
+  "ok": true,
+  "input": {
+    "phantom_library": 2,
+    "sex": 1,
+    "age": 58.0,
+    "age_group": 5,
+    "matched_phantom_age": "Adult",
+    "phantom_index": 11,
+    "radiopharmaceutical_original": "F-18 FDG",
+    "radiopharmaceutical_id": 20,
+    "radiopharmaceutical": "F-18-fluoro-2-deoxy-D-glucose (FDG) (ICRP 128)",
+    "administered_activity_mbq": 200.0
+  },
+  "phantom_age_match": {
+    "original_age_year": 58.0,
+    "matched": "Adult",
+    "age_group": 5,
+    "phantom_index": 11,
+    "method": "nearest_available_age_phantom"
+  },
+  "radiopharmaceutical_match": {
+    "original": "F-18 FDG",
+    "normalized": "F-18 FDG",
+    "matched_id": 20,
+    "matched": "F-18-fluoro-2-deoxy-D-glucose (FDG) (ICRP 128)",
+    "matched_radionuclide": "F-18",
+    "method": "fuzzy",
+    "score": 1.0
+  },
+  "dose_mGy": {
+    "adipose": 0.0,
+    "brain": 0.0,
+    "thyroid": 0.0,
+    "effective_dose_mSv": 0.0
+  }
+}
+```
+
+Dose values in the example are illustrative placeholders. Actual values depend
+on the matched phantom, radiopharmaceutical, and administered activity.
+
+---
+
+## Output Dose Keys
+
+`dose_mGy` contains these dose keys:
+
+```text
+adipose, adrenal, adrenal_l, adrenal_r, bronchi, brain,
+breast_adipose, breast_glandular, colon_w, colon_w_l, colon_w_r,
+et, gall_bladder_w, gonads, heart_w, kidney, kidney_r, kidney_l,
+kidney_cortex_l, kidney_cortex_r, kidney_medulla_l, kidney_medulla_r,
+kidney_pelvis_l, kidney_pelvis_r, lenses_of_eye, liver, lung,
+lung_l, lung_r, lymph_nodes_et, lymph_nodes_but_et_th,
+lymph_nodes_thoracic, muscle, nasal_passage_ant, nasal_passage_post,
+oesophagus, oral_mucosa, pancreas, pituitary_gland,
+prostate_or_uterus, salivary_glands, sigmoid_rectum_w, skin,
+small_intestine_w, spinal_cord, spleen, stomach_w, thymus, thyroid,
+tongue, tonsils, ureters, urinary_bladder_w, active_marrow,
+shallow_marrow, effective_dose_mSv
+```
+
+All organ dose keys are in mGy except `effective_dose_mSv`, which is in mSv.
+
+---
+
+## Error Output
+
+Invalid input returns `ok: false`, HTTP status `400`, and an explanatory error
+string.
+
+```json
+{
+  "ok": false,
+  "status": 400,
+  "error": "Invalid radiopharmaceutical: No radiopharmaceutical with the same radionuclide is available in this library."
+}
+```
+
+Common validation errors include:
+
+- invalid JSON input
+- missing or invalid `phantom_library`
+- missing or invalid `sex`
+- negative `age`
+- missing or unmatched radiopharmaceutical
+- `administered_activity_mbq` less than or equal to zero
+
+Server-side calculation or installation problems return HTTP `500` with an
+error message.
