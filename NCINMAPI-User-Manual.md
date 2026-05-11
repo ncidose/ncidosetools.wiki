@@ -41,7 +41,7 @@ Parameter | Required | Definition
 `phantom_library` | yes | Phantom library. Use `1` for NCI phantoms and `2` for ICRP phantoms.
 `sex` | yes | Patient sex. Use `1`, `f`, or `female` for female; use `2`, `m`, or `male` for male.
 `age` | yes | Patient age in years. Any non-negative numeric age is accepted and matched to the nearest available age phantom.
-`radiopharmaceutical` | yes | Radiopharmaceutical ID, exact library name, or clinical-style text such as `F-18 FDG` or `Tc-99m MDP`.
+`radiopharmaceutical` | yes | Exact library name or clinical-style text such as `F-18 FDG` or `Tc-99m MDP`.
 `administered_activity_mbq` | yes | Administered activity in MBq. Must be greater than zero.
 
 Supported aliases:
@@ -51,7 +51,7 @@ Supported aliases:
 | `phantom_library` | `phantomLibrary`, `PhtLib`, `phtlib`, `phantom` |
 | `sex` | `Sex`, `gender`, `Gender` |
 | `age` | `Age`, `patient_age`, `patientAge` |
-| `radiopharmaceutical` | `radiopharmaceutical_id`, `Radiopharmaceutical`, `radiopharmaceutical_name`, `radiopharmaceuticalName`, `clinical_radiopharmaceutical`, `clinicalRadiopharmaceutical`, `rpharm`, `RPharm` |
+| `radiopharmaceutical` | `Radiopharmaceutical`, `radiopharmaceutical_name`, `radiopharmaceuticalName`, `clinical_radiopharmaceutical`, `clinicalRadiopharmaceutical`, `rpharm`, `RPharm` |
 | `administered_activity_mbq` | `activity_mbq`, `activity`, `MBq`, `mbq` |
 
 ---
@@ -60,17 +60,17 @@ Supported aliases:
 
 The API maps patient age to the nearest available NCINM3 age group:
 
-Input age | Matched phantom age | `age_group`
---|--|--:
-`0 <= age < 0.5` | 0 year | 0
-`0.5 <= age < 3` | 1 year | 1
-`3 <= age < 7.5` | 5 years | 2
-`7.5 <= age < 12.5` | 10 years | 3
-`12.5 <= age < 18` | 15 years | 4
-`age >= 18` | Adult | 5
+Input age | Matched phantom age
+--|--
+`0 <= age < 0.5` | 0 year
+`0.5 <= age < 3` | 1 year
+`3 <= age < 7.5` | 5 years
+`7.5 <= age < 12.5` | 10 years
+`12.5 <= age < 18` | 15 years
+`age >= 18` | Adult
 
-The response reports the matched age group and phantom index. In API input and
-output, `sex = 1` is female and `sex = 2` is male.
+The response reports the matched phantom age. In API input and output,
+`sex = 1` is female and `sex = 2` is male.
 
 ---
 
@@ -152,8 +152,8 @@ Top-level key | Definition
 --|--
 `ok` | `true` for successful calculations.
 `input` | Parsed and resolved input values used for calculation.
-`phantom_age_match` | Original age, matched phantom age, age group, phantom index, and matching method.
-`radiopharmaceutical_match` | Original text, normalized text, matched ID, matched library name, matched radionuclide, method, score, and optional warning.
+`phantom_age_match` | Original age, matched phantom age, and matching method.
+`radiopharmaceutical_match` | Original text, matched library name, method, score, and optional warning.
 `dose_mGy` | Organ absorbed doses in mGy. `effective_dose_mSv` is reported in mSv.
 
 Example response structure:
@@ -165,27 +165,19 @@ Example response structure:
     "phantom_library": 2,
     "sex": 1,
     "age": 58.0,
-    "age_group": 5,
     "matched_phantom_age": "Adult",
-    "phantom_index": 11,
     "radiopharmaceutical_original": "F-18 FDG",
-    "radiopharmaceutical_id": 20,
     "radiopharmaceutical": "F-18-fluoro-2-deoxy-D-glucose (FDG) (ICRP 128)",
     "administered_activity_mbq": 200.0
   },
   "phantom_age_match": {
     "original_age_year": 58.0,
     "matched": "Adult",
-    "age_group": 5,
-    "phantom_index": 11,
     "method": "nearest_available_age_phantom"
   },
   "radiopharmaceutical_match": {
     "original": "F-18 FDG",
-    "normalized": "F-18 FDG",
-    "matched_id": 20,
     "matched": "F-18-fluoro-2-deoxy-D-glucose (FDG) (ICRP 128)",
-    "matched_radionuclide": "F-18",
     "method": "fuzzy",
     "score": 1.0
   },
