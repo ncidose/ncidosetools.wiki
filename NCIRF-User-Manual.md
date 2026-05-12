@@ -115,6 +115,9 @@ Pregnant phantoms are selected by gestational age. Available fetal ages are:
 - 35wk
 - 38wk
 
+These phantoms include detailed fetal models for gestational-age dose
+evaluation.
+
 When using pregnant phantoms, height and weight are not used.
 
 <img src="images/pregnant-phantom-selection.png" alt="Pregnant phantom selection panel" width="300">
