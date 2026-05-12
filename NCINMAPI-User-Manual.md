@@ -1,11 +1,17 @@
 # NCINM API
 
-Current documented release: **NCINM3.20260501**
+Current documented release: **NCINM3.20260510**
 
 NCINMAPI provides REST-style access to the NCINM3 radiopharmaceutical dose
 calculation workflow. A client sends one JSON object to `/param`; the server
 matches the requested phantom and radiopharmaceutical, calculates organ doses,
 and returns JSON output.
+
+The API currently supports the NCI and ICRP phantom-library radiopharmaceutical
+workflow. Fetus phantom calculations are available in the NCINM3 GUI through
+the Radionuclide tab with user-entered maternal source-region data; they are not
+included in the radiopharmaceutical API because pregnancy-specific
+radiopharmaceutical biokinetic models are not currently defined.
 
 Cloud endpoint:
 
@@ -38,7 +44,7 @@ The API accepts one JSON object per request.
 
 Parameter | Required | Definition
 --|--|--
-`phantom_library` | yes | Phantom library. Use `1` for NCI phantoms and `2` for ICRP phantoms.
+`phantom_library` | yes | Phantom library. Use `1` for NCI phantoms and `2` for ICRP phantoms. Fetus phantom calculations are not currently supported by the radiopharmaceutical API.
 `sex` | yes | Patient sex. Use `1`, `f`, or `female` for female; use `2`, `m`, or `male` for male.
 `age` | yes | Patient age in years. Any non-negative numeric age is accepted and matched to the nearest available age phantom.
 `radiopharmaceutical` | yes | Exact library name or clinical-style text such as `F-18 FDG` or `Tc-99m MDP`.
