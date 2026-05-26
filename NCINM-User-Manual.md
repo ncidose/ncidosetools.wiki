@@ -33,6 +33,7 @@ not intended for patient-specific clinical decision support.
 | 4 | Review or edit the source-region table |
 | 5 | Review the target-organ dose output table |
 | 6 | Optionally select source-region rows and click **Export S Values** |
+| 7 | Optionally run multiple NCI or ICRP radiopharmaceutical cases through Batch Manager |
 
 ---
 
@@ -214,7 +215,27 @@ fetal target organs. The CSV columns are `Source Region`, `Target Region`, and
 
 ---
 
-## 7. Clear Tables
+## 7. Batch Manager
+
+Batch Manager runs multiple NCI or ICRP radiopharmaceutical dose calculations
+from a CSV input file.
+
+When NCINM3 reads a radiopharmaceutical name from the batch CSV, it
+automatically matches the submitted text to the closest library entry using
+fuzzy matching. This allows clinical-style names and common radionuclide
+notation variants such as `F-18`, `18F`, `Tc-99m`, and `99mTc`.
+
+Batch Manager also matches the submitted patient age to the nearest available
+phantom age group. The output CSV includes resolved input values,
+radiopharmaceutical match information, and organ dose columns.
+
+Fetus phantom calculations are not currently supported through the
+radiopharmaceutical Batch Manager because pregnancy-specific
+radiopharmaceutical biokinetic models are not currently defined.
+
+---
+
+## 8. Clear Tables
 
 Click **Clear Tables** to reset administered activity to the default values,
 clear source-region residence times and cumulated activities, clear dose output,

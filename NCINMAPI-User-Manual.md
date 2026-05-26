@@ -83,6 +83,9 @@ The response reports the matched phantom age. In API input and output,
 ## Radiopharmaceutical Matching
 
 The API can accept either a library ID or clinical-style text.
+When a radiopharmaceutical name is received in JSON input, NCINMAPI
+automatically matches the submitted text to the closest library entry using
+fuzzy matching.
 
 Matching is performed in this order:
 
