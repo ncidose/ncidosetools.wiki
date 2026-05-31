@@ -32,7 +32,7 @@ indicates legacy files retained in the **_archive** folder.
 | Binary voxel (legacy) | Archived | Archived | Available from ICRP 110 and 143 | Archived |
 | NIfTI (`.nii.gz`) | × | × |  | × |
 | DICOMRT<sup>3</sup> | × | × | × | × |
-| MC input available | MCNP (w arms), GEANT4 (w/o arms) |  |  |  |
+| MC input available | MCNP (w arms) |  | Geant4 (w/o arms) |  |
 | Reference | [Lee 2010](https://pubmed.ncbi.nlm.nih.gov/20019401/) | [Geyer 2014](https://pubmed.ncbi.nlm.nih.gov/25144322/) | [ICRP 110](https://www.icrp.org/publication.asp?id=icrp%20publication%20110), [ICRP 143](https://pubmed.ncbi.nlm.nih.gov/33000625/) | [Maynard 2014](https://pubmed.ncbi.nlm.nih.gov/25030913/) |
 
 <sup>1</sup> The reference-size, body size–dependent, and pregnant woman phantom
@@ -78,6 +78,29 @@ following tabs:
 
 These tables ensure **consistent, reproducible mapping** between voxelized anatomy,
 material definitions, and dosimetric response functions across NCI dose tools.
+
+---
+
+## Monte Carlo Input Files
+
+Monte Carlo input files are available under the **mc-input** folder in the PHANTOM
+download directory. These files are code-specific resources for selected legacy and
+reference workflows.
+
+The current release includes:
+
+- **mc-input/mcnp-nci-reference-arm/**
+  MCNP input decks for the NCI reference-size phantoms with arms. This folder contains
+  12 numbered input files (`01`–`12`) and 12 corresponding lattice files (`*.lat`).
+
+- **mc-input/geant4-icrp-noarm/**
+  Geant4 input package for ICRP reference phantoms without arms. This folder contains
+  `Ref_noa_icrp_bin_G4.tar.gz`.
+
+These inputs are provided as reference starting points for established Monte Carlo
+workflows. Users should review and modify local file paths, source definitions,
+scoring setup, compiler settings, and code-version assumptions before running
+simulations.
 
 ---
 
