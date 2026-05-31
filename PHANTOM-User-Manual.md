@@ -31,7 +31,7 @@ indicates legacy files retained in the **_archive** folder.
 | Arms<sup>2</sup> | w and w/o | w and w/o | w and w/o | w and w/o |
 | Binary voxel (legacy) | Archived | Archived | Available from ICRP 110 and 143 | Archived |
 | NIfTI (`.nii.gz`) | × | × |  | × |
-| DICOMRT<sup>3</sup> | × | × | × | × |
+| DICOMRT<sup>3</sup> | × |  | × | × |
 | MC input available | MCNP (w arms) |  | Geant4 (w/o arms) |  |
 | Reference | [Lee 2010](https://pubmed.ncbi.nlm.nih.gov/20019401/) | [Geyer 2014](https://pubmed.ncbi.nlm.nih.gov/25144322/) | [ICRP 110](https://www.icrp.org/publication.asp?id=icrp%20publication%20110), [ICRP 143](https://pubmed.ncbi.nlm.nih.gov/33000625/) | [Maynard 2014](https://pubmed.ncbi.nlm.nih.gov/25030913/) |
 
@@ -43,9 +43,11 @@ Monte Carlo workflows.
 <sup>2</sup> Phantoms with the arms removed are intended for imaging geometries in which
 the patient’s arms are raised.
 
-<sup>3</sup> DICOMRT files are available only for phantoms with the arms removed.
-DICOM-CT and DICOM-structure files can be directly imported into Treatment Planning
-Systems (TPS).  
+<sup>3</sup> DICOMRT files are provided for selected supported libraries under the
+**dicomrt** folder. Current DICOMRT folders include
+**nci_reference_armless_dicomrt_highres**, **icrp_reference_armless_dicomrt_highres**,
+and **nci_pregnant_armed_dicomrt_highres**. DICOM-CT and RT STRUCTURE files can be
+directly imported into Treatment Planning Systems (TPS).  
 Recommended citation for DICOMRT files: [Griffin 2019](https://pubmed.ncbi.nlm.nih.gov/31158829/)
 
 ---
@@ -84,7 +86,7 @@ material definitions, and dosimetric response functions across NCI dose tools.
 ## Monte Carlo Input Files
 
 Monte Carlo input files are available under the **mc-input** folder in the PHANTOM
-download directory. These files are code-specific resources for selected legacy and
+download directory. These files are code-specific resources for selected established
 reference workflows.
 
 The current release includes:
@@ -315,5 +317,6 @@ calculation.
 The following enhancements are under active development and may be released in
 future versions:
 
-- Detailed organ substructure models (e.g., heart, brain)  
+- Additional organ substructure models beyond the current cardiac substructure release
+  (e.g., brain substructures)
 - Implementation of lymphatic node models in the body size–dependent phantom library
