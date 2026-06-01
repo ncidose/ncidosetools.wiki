@@ -52,6 +52,40 @@ Recommended citation for DICOMRT files: [Griffin 2019](https://pubmed.ncbi.nlm.n
 
 ---
 
+## Folder Naming Convention
+
+The PHANTOM download directory uses a top-level category folder first, followed by
+library-specific subfolders. The current public folder names use the following
+patterns:
+
+- **niigz/III_SSS_AAA_RRR**  
+  Compressed NIfTI (`.nii.gz`) voxel phantom folders, such as
+  **niigz/nci_reference_arm_highres** and **niigz/nci_size_armless_lowres**.
+
+- **dicomrt/III_SSS_AAA_dicomrt_RRR**  
+  DICOMRT folders, such as **dicomrt/nci_reference_armless_dicomrt_highres** and
+  **dicomrt/nci_pregnant_armed_dicomrt_highres**.
+
+- **_archive/III_SSS_AAA_binary_RRR**  
+  Archived legacy binary voxel folders, such as
+  **_archive/nci_reference_armed_binary_highres** and
+  **_archive/nci_size_armless_binary_lowres**.
+
+- **mc-input/**  
+  Monte Carlo input folders use code-specific names rather than the voxel-library
+  naming pattern. Current folders are **mcnp-nci-reference-arm** and
+  **geant4-icrp-noarm**.
+
+The naming fields are:
+
+- **III**: institution or source, currently **nci** or **icrp**
+- **SSS**: phantom library, currently **reference**, **size**, or **pregnant**
+- **AAA**: arm posture. NIfTI folders use **arm** or **armless**; DICOMRT and
+  archived binary folders use **armed** or **armless** where applicable.
+- **RRR**: voxel resolution, currently **highres** or **lowres**
+
+---
+
 ## Master Table
 
 The file **_mastertable_ref&size.xlsx** contains anatomical and material data
