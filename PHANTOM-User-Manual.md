@@ -22,31 +22,30 @@ simulations**, rather than patient-specific clinical modeling.
 ## Available Phantom Libraries
 
 The PHANTOM libraries currently available are summarized below.  
-A cross mark (×) indicates availability in the current release folder. **Archived**
-indicates legacy files retained in the **_archive** folder.
+A cross mark (×) indicates availability in the current release folder.
 
 | File format | UF/NCI reference size phantoms | UF/NCI body size-dependent phantoms<sup>1</sup> | ICRP reference phantoms | UF/NCI pregnant women phantoms |
 |---|:---:|:---:|:---:|:---:|
 | Number of phantoms | 12 | 362 | 12 | 8 |
 | Arms<sup>2</sup> | w and w/o | w and w/o | w and w/o | w and w/o |
-| Binary voxel (legacy) | Archived | Archived | Available from ICRP 110 and 143 | Archived |
-| NIfTI (`.nii.gz`) | × | × |  | × |
+| Binary voxel (legacy) | × | × (low res) | Available from ICRP 110 and 143 | |
+| NIfTI (`.nii.gz`) | × | × (incl. xy-low/z-high) |  | × |
 | DICOMRT<sup>3</sup> | × |  | × | × |
 | MC input available | MCNP (w arms) |  | Geant4 (w/o arms) |  |
 | Reference | [Lee 2010](https://pubmed.ncbi.nlm.nih.gov/20019401/) | [Geyer 2014](https://pubmed.ncbi.nlm.nih.gov/25144322/) | [ICRP 110](https://www.icrp.org/publication.asp?id=icrp%20publication%20110), [ICRP 143](https://pubmed.ncbi.nlm.nih.gov/33000625/) | [Maynard 2014](https://pubmed.ncbi.nlm.nih.gov/25030913/) |
 
 <sup>1</sup> The reference-size, body size–dependent, and pregnant woman phantom
-libraries are available in compressed NIfTI (`.nii.gz`) format. Legacy binary voxel
-files have been moved to the **_archive** folder for compatibility with existing
-Monte Carlo workflows.
+libraries are available in compressed NIfTI (`.nii.gz`) format, the recommended format
+for new downloads. Legacy binary voxel files are retained under each library's
+**bin/** folder for compatibility with existing Monte Carlo workflows.
 
 <sup>2</sup> Phantoms with the arms removed are intended for imaging geometries in which
 the patient’s arms are raised.
 
-<sup>3</sup> DICOMRT files are provided for selected supported libraries under the
-**dicomrt** folder. Current DICOMRT folders include
-**nci_reference_armless_dicomrt_highres**, **icrp_reference_armless_dicomrt_highres**,
-and **nci_pregnant_armed_dicomrt_highres**. DICOM-CT and RT STRUCTURE files can be
+<sup>3</sup> DICOMRT files are provided for selected supported libraries under each
+library's **dicomrt** folder, e.g.
+**nci_reference/armless_highres/dicomrt**, **icrp_reference/armless_highres/dicomrt**,
+and **nci_pregnant/arm_highres/dicomrt**. DICOM-CT and RT STRUCTURE files can be
 directly imported into Treatment Planning Systems (TPS).  
 Recommended citation for DICOMRT files: [Griffin 2019](https://pubmed.ncbi.nlm.nih.gov/31158829/)
 
@@ -54,35 +53,39 @@ Recommended citation for DICOMRT files: [Griffin 2019](https://pubmed.ncbi.nlm.n
 
 ## Folder Naming Convention
 
-The PHANTOM download directory uses a top-level category folder first, followed by
-library-specific subfolders. The current public folder names use the following
-patterns:
+The PHANTOM download directory uses a phantom-library folder first, then a
+posture/resolution subfolder, then a file-format subfolder:
 
-- **niigz/III_SSS_AAA_RRR**  
-  Compressed NIfTI (`.nii.gz`) voxel phantom folders, such as
-  **niigz/nci_reference_arm_highres** and **niigz/nci_size_armless_lowres**.
+**III_SSS/AAA_RRR/format**
 
-- **dicomrt/III_SSS_AAA_dicomrt_RRR**  
-  DICOMRT folders, such as **dicomrt/nci_reference_armless_dicomrt_highres** and
-  **dicomrt/nci_pregnant_armed_dicomrt_highres**.
+- **nci_size/arm_highres/niigz**, **nci_size/armless_lowres/{bin, niigz}**  
+  Body size–dependent phantom folders. **armless_xylow_zhigh** is a mixed
+  resolution (xy-plane at low resolution, z-axis at high resolution).
 
-- **_archive/III_SSS_AAA_binary_RRR**  
-  Archived legacy binary voxel folders, such as
-  **_archive/nci_reference_armed_binary_highres** and
-  **_archive/nci_size_armless_binary_lowres**.
+- **nci_reference/arm_highres/{bin, niigz, mc-input}**,
+  **nci_reference/armless_highres/{bin, dicomrt}**  
+  Reference-size phantom folders.
 
-- **mc-input/**  
-  Monte Carlo input folders use code-specific names rather than the voxel-library
-  naming pattern. Current folders are **mcnp-nci-reference-arm** and
-  **geant4-icrp-noarm**.
+- **nci_pregnant/arm_highres/{niigz, dicomrt}**  
+  Pregnant woman phantom folders.
+
+- **icrp_reference/armless_highres/{dicomrt, mc-input}**  
+  ICRP reference phantom folders.
+
+Not every posture/resolution folder includes every format; see **Available Phantom
+Libraries** above for what is available per library.
+
+Monte Carlo input folders use code-specific names rather than the voxel-library
+naming pattern: **mcnp-nci-reference-arm** (under `nci_reference/arm_highres/mc-input`)
+and **geant4-icrp-noarm** (under `icrp_reference/armless_highres/mc-input`).
 
 The naming fields are:
 
-- **III**: institution or source, currently **nci** or **icrp**
-- **SSS**: phantom library, currently **reference**, **size**, or **pregnant**
-- **AAA**: arm posture. NIfTI folders use **arm** or **armless**; DICOMRT and
-  archived binary folders use **armed** or **armless** where applicable.
-- **RRR**: voxel resolution, currently **highres** or **lowres**
+- **III_SSS**: phantom library, one of **nci_size**, **nci_reference**,
+  **nci_pregnant**, **icrp_reference**
+- **AAA_RRR**: arm posture and voxel resolution, e.g. **arm_highres**,
+  **armless_lowres**, **armless_xylow_zhigh**
+- **format**: one of **bin**, **niigz**, **dicomrt**, **mc-input**
 
 ---
 
@@ -119,17 +122,17 @@ material definitions, and dosimetric response functions across NCI dose tools.
 
 ## Monte Carlo Input Files
 
-Monte Carlo input files are available under the **mc-input** folder in the PHANTOM
-download directory. These files are code-specific resources for selected established
-reference workflows.
+Monte Carlo input files are available under an **mc-input** subfolder within the
+relevant library folder in the PHANTOM download directory. These files are
+code-specific resources for selected established reference workflows.
 
 The current release includes:
 
-- **mc-input/mcnp-nci-reference-arm/**
+- **nci_reference/arm_highres/mc-input/mcnp-nci-reference-arm/**
   MCNP input decks for the NCI reference-size phantoms with arms. This folder contains
   12 numbered input files (`01`–`12`) and 12 corresponding lattice files (`*.lat`).
 
-- **mc-input/geant4-icrp-noarm/**
+- **icrp_reference/armless_highres/mc-input/geant4-icrp-noarm/**
   Geant4 input package for ICRP reference phantoms without arms. This folder contains
   `Ref_noa_icrp_bin_G4.tar.gz`.
 
@@ -147,26 +150,27 @@ Each file is a gzip-compressed NIfTI image containing the 3D integer voxel-label
 for one phantom. The voxel values correspond to organ or tissue tag numbers used by
 the PHANTOM master table.
 
-The current NIfTI release is located under the **niigz** folder in the PHANTOM
-download directory and includes the following folders:
+The current NIfTI release is located under each library's **niigz** subfolder in the
+PHANTOM download directory:
 
 Reference-size phantoms:
 
-- **niigz/nci_reference_arm_highres**
+- **nci_reference/arm_highres/niigz**
 
 Body size–dependent phantoms:
 
-- **niigz/nci_size_arm_highres**
-- **niigz/nci_size_arm_lowres**
-- **niigz/nci_size_armless_highres**
-- **niigz/nci_size_armless_lowres**
+- **nci_size/arm_highres/niigz**
+- **nci_size/arm_lowres/niigz**
+- **nci_size/armless_highres/niigz**
+- **nci_size/armless_lowres/niigz**
+- **nci_size/armless_xylow_zhigh/niigz** — xy-plane at low resolution, z-axis at high resolution
 
 Pregnant woman phantoms:
 
-- **niigz/nci_pregnant_arm_highres**
+- **nci_pregnant/arm_highres/niigz**
 
-Legacy binary voxel files have been moved to the **_archive** folder. This change was
-made for several reasons:
+Legacy binary voxel files are retained under each library's **bin** subfolder. NIfTI
+was adopted as the recommended distribution format for several reasons:
 
 - NIfTI is a standard medical-imaging format that can be opened directly by common
   tools such as 3D Slicer, ImageJ/Fiji, ITK-SNAP, MATLAB, and Python packages.
@@ -283,8 +287,8 @@ nnz(organ_mask)
 
 ### Converting Legacy Binary Voxel Files to NIfTI
 
-Legacy binary voxel files are retained in the **_archive** folder for users who need
-to reproduce previous workflows. These files are raw arrays and do not carry their own
+Legacy binary voxel files are retained under each library's **bin** folder for users
+who need to reproduce previous workflows. These files are raw arrays and do not carry their own
 metadata. To convert a binary file to NIfTI, the following information must be known
 from the phantom documentation or master table:
 
