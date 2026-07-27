@@ -10,7 +10,7 @@ and uncertainty values as JSON.
 Cloud endpoint:
 
 ```text
-POST https://ncirfapi.ncidosetools.com/param
+POST https://ncirf-api.ncidosetools.com/param
 Content-Type: application/json
 X-API-Key: <assigned vendor API key>
 ```
@@ -54,7 +54,7 @@ read the key without placing it in shell history:
 read -rsp "NCI Dose API key: " NCIDOSE_API_KEY && printf '\n'
 export NCIDOSE_API_KEY
 
-curl https://ncirfapi.ncidosetools.com/param \
+curl https://ncirf-api.ncidosetools.com/param \
   -H 'Content-Type: application/json' \
   -H "X-API-Key: ${NCIDOSE_API_KEY}" \
   --data @request.json
@@ -77,7 +77,7 @@ with open("request.json", encoding="utf-8") as request_file:
     payload = json.load(request_file)
 
 response = requests.post(
-    "https://ncirfapi.ncidosetools.com/param",
+    "https://ncirf-api.ncidosetools.com/param",
     headers={"X-API-Key": os.environ["NCIDOSE_API_KEY"]},
     json=payload,
     timeout=3600,
