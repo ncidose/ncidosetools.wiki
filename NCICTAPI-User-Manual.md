@@ -10,18 +10,80 @@ organ doses, and returns JSON output.
 Cloud endpoint:
 
 ```text
-POST https://ncict-xxxxx.xxxxx.xxx/param
+POST https://ncictapi.ncidosetools.com/param
 Content-Type: application/json
+X-API-Key: <assigned vendor API key>
 ```
 
-*The production domain and cloud server are configured after the commercial
-licensing agreement is executed.*
+*A vendor-specific API key is provided after the commercial licensing
+agreement is executed.*
 
 Local Xojo debug endpoint:
 
 ```text
 POST http://localhost:8080/param
 Content-Type: application/json
+X-API-Key: <assigned vendor API key>
+```
+
+## Authentication
+
+`POST /param` requires the API key assigned to the licensed vendor. Send the
+key in the `X-API-Key` request header. Do not include it in the URL or JSON
+body. Missing, disabled, or invalid keys return HTTP `401`.
+
+The API key is a bearer credential. Store it in an environment variable or a
+server-side secret manager, and send requests only over HTTPS. Server-to-server
+integration is recommended. Do not commit the key to source control, write it
+to application logs, embed it in browser JavaScript, or distribute it inside a
+desktop or mobile application. Use a vendor-controlled backend as a proxy when
+the end-user application cannot protect a secret.
+
+The same assigned company key is accepted by NCICTAPI, NCINMAPI, and NCIRFAPI.
+If a key may have been exposed, stop using it and contact the NCI Dose Tools
+administrator to have it disabled or rotated. Successful requests are logged
+under the registered company name; the raw key is not written to the API
+access log.
+
+### Command-Line Example
+
+Save one of the JSON examples below as `request.json`. For an interactive test,
+read the key without placing it in shell history:
+
+```bash
+read -rsp "NCI Dose API key: " NCIDOSE_API_KEY && printf '\n'
+export NCIDOSE_API_KEY
+
+curl https://ncictapi.ncidosetools.com/param \
+  -H 'Content-Type: application/json' \
+  -H "X-API-Key: ${NCIDOSE_API_KEY}" \
+  --data @request.json
+
+unset NCIDOSE_API_KEY
+```
+
+### Python Example
+
+Provide `NCIDOSE_API_KEY` to the Python process through the deployment
+environment or secret manager. Do not put the raw key in the source file.
+
+```python
+import json
+import os
+
+import requests
+
+with open("request.json", encoding="utf-8") as request_file:
+    payload = json.load(request_file)
+
+response = requests.post(
+    "https://ncictapi.ncidosetools.com/param",
+    headers={"X-API-Key": os.environ["NCIDOSE_API_KEY"]},
+    json=payload,
+    timeout=120,
+)
+response.raise_for_status()
+print(response.json())
 ```
 
 ---
